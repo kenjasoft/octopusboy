@@ -1,0 +1,2143 @@
+{
+ "heights": [
+  6,
+  7,
+  8,
+  10,
+  12,
+  14,
+  16,
+  20,
+  24,
+  32,
+  36,
+  78
+ ],
+ "cutscene_calls": 15,
+ "dynamic_cutscene_lines": 7,
+ "tip_texts": 9,
+ "entries": [
+  {
+   "size": 16,
+   "text": "",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "where": "titlescreen.py:29",
+   "id": 0
+  },
+  {
+   "size": 20,
+   "text": "help",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": [
+    44,
+    62,
+    80
+   ],
+   "where": "titlescreen.py:29",
+   "id": 1
+  },
+  {
+   "size": 16,
+   "text": "                         move: arrow",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "where": "titlescreen.py:29",
+   "id": 2
+  },
+  {
+   "size": 16,
+   "text": "                                keys",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "where": "titlescreen.py:29",
+   "id": 3
+  },
+  {
+   "size": 16,
+   "text": "                         jump: z    ",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "where": "titlescreen.py:29",
+   "id": 4
+  },
+  {
+   "size": 16,
+   "text": "                           hit: x     ",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "where": "titlescreen.py:29",
+   "id": 5
+  },
+  {
+   "size": 16,
+   "text": "                         pause: enter ",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "where": "titlescreen.py:29",
+   "id": 6
+  },
+  {
+   "size": 16,
+   "text": "                         quit: esc  ",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "where": "titlescreen.py:29",
+   "id": 7
+  },
+  {
+   "size": 20,
+   "text": "credits",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": [
+    44,
+    62,
+    80
+   ],
+   "where": "titlescreen.py:49",
+   "id": 8
+  },
+  {
+   "size": 16,
+   "text": "graphics                         ",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "where": "titlescreen.py:49",
+   "id": 9
+  },
+  {
+   "size": 16,
+   "text": "       &                         ",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "where": "titlescreen.py:49",
+   "id": 10
+  },
+  {
+   "size": 16,
+   "text": "   sound                         ",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "where": "titlescreen.py:49",
+   "id": 11
+  },
+  {
+   "size": 16,
+   "text": "    code                         ",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "where": "titlescreen.py:49",
+   "id": 12
+  },
+  {
+   "size": 16,
+   "text": "kenjasoft<                           ",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    44,
+    62,
+    80
+   ],
+   "bg": null,
+   "where": "titlescreen.py:49",
+   "id": 13
+  },
+  {
+   "size": 24,
+   "text": "",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "where": "game.py:502",
+   "id": 14
+  },
+  {
+   "size": 24,
+   "text": "TOGETHER                  ",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "where": "game.py:502",
+   "id": 15
+  },
+  {
+   "size": 24,
+   "text": "YOU AND YOUR              ",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "where": "game.py:502",
+   "id": 16
+  },
+  {
+   "size": 24,
+   "text": "BROTHER                   ",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "where": "game.py:502",
+   "id": 17
+  },
+  {
+   "size": 24,
+   "text": "WALK BACK TO              ",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "where": "game.py:502",
+   "id": 18
+  },
+  {
+   "size": 24,
+   "text": "YOUR LONELY SPOT          ",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "where": "game.py:502",
+   "id": 19
+  },
+  {
+   "size": 24,
+   "text": "ON THE                    ",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "where": "game.py:502",
+   "id": 20
+  },
+  {
+   "size": 24,
+   "text": "SIDEWALK                  ",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "where": "game.py:502",
+   "id": 21
+  },
+  {
+   "size": 24,
+   "text": "HOPING                    ",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "where": "game.py:516",
+   "id": 22
+  },
+  {
+   "size": 24,
+   "text": "TO GET SOME               ",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "where": "game.py:516",
+   "id": 23
+  },
+  {
+   "size": 24,
+   "text": "SLEEP BEFORE              ",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "where": "game.py:516",
+   "id": 24
+  },
+  {
+   "size": 24,
+   "text": "THE SUN                   ",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "where": "game.py:516",
+   "id": 25
+  },
+  {
+   "size": 24,
+   "text": "COMES UP                  ",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "where": "game.py:516",
+   "id": 26
+  },
+  {
+   "size": 24,
+   "text": "                       FIN",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    44,
+    62,
+    80
+   ],
+   "bg": null,
+   "where": "game.py:530",
+   "id": 27
+  },
+  {
+   "size": 24,
+   "text": "IT IS                    ",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "where": "game.py:369",
+   "id": 28
+  },
+  {
+   "size": 24,
+   "text": "A QUIET NIGHT IN THE CITY",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "where": "game.py:369",
+   "id": 29
+  },
+  {
+   "size": 24,
+   "text": "YOU                       ",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "where": "game.py:378",
+   "id": 30
+  },
+  {
+   "size": 24,
+   "text": "AND YOUR                  ",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "where": "game.py:378",
+   "id": 31
+  },
+  {
+   "size": 24,
+   "text": "ARE ASLEEP                ",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "where": "game.py:378",
+   "id": 32
+  },
+  {
+   "size": 24,
+   "text": "SUDDENLY       ",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "where": "game.py:397",
+   "id": 33
+  },
+  {
+   "size": 24,
+   "text": "AN ABRUPT SOUND",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "where": "game.py:397",
+   "id": 34
+  },
+  {
+   "size": 24,
+   "text": "WAKES YOU      ",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "where": "game.py:397",
+   "id": 35
+  },
+  {
+   "size": 24,
+   "text": "YOUR",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "where": "game.py:402",
+   "id": 36
+  },
+  {
+   "size": 24,
+   "text": "BROTHER",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "where": "game.py:402",
+   "id": 37
+  },
+  {
+   "size": 24,
+   "text": "HAS",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "where": "game.py:402",
+   "id": 38
+  },
+  {
+   "size": 24,
+   "text": "BEEN",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "where": "game.py:402",
+   "id": 39
+  },
+  {
+   "size": 24,
+   "text": "TAKEN",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "where": "game.py:402",
+   "id": 40
+  },
+  {
+   "size": 24,
+   "text": "UP AHEAD                ",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "where": "game.py:414",
+   "id": 41
+  },
+  {
+   "size": 24,
+   "text": "A SINISTER RED FIGURE   ",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "where": "game.py:414",
+   "id": 42
+  },
+  {
+   "size": 24,
+   "text": "HASTENS AWAY            ",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "where": "game.py:414",
+   "id": 43
+  },
+  {
+   "size": 24,
+   "text": "WITH YOUR BROTHER IN TOW",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "where": "game.py:414",
+   "id": 44
+  },
+  {
+   "size": 24,
+   "text": "SAVE YOUR BROTHER",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "where": "game.py:419",
+   "id": 45
+  },
+  {
+   "size": 24,
+   "text": "GAME OVER",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "where": "game.py:951",
+   "id": 46
+  },
+  {
+   "size": 24,
+   "text": "CONTINUE?",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "where": "game.py:954",
+   "id": 47
+  },
+  {
+   "size": 24,
+   "text": "YOU OPEN YOUR EYES",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "where": "cutscene.py:119",
+   "id": 48
+  },
+  {
+   "size": 32,
+   "text": "OctopusBoy",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    142,
+    68,
+    173
+   ],
+   "bg": null,
+   "where": "titlescreen.py:90",
+   "id": 49
+  },
+  {
+   "size": 16,
+   "text": "kenjasoft",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "where": "titlescreen.py:91",
+   "id": 50
+  },
+  {
+   "size": 16,
+   "text": "\u00a9 2015",
+   "unicode": true,
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "where": "titlescreen.py:92",
+   "id": 51
+  },
+  {
+   "size": 6,
+   "text": "z",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "where": "titlescreen.py:93-95",
+   "id": 52
+  },
+  {
+   "size": 8,
+   "text": "z",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "where": "titlescreen.py:93-95",
+   "id": 53
+  },
+  {
+   "size": 10,
+   "text": "z",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "where": "titlescreen.py:93-95",
+   "id": 54
+  },
+  {
+   "size": 16,
+   "text": "start",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    0,
+    0,
+    0
+   ],
+   "bg": null,
+   "where": "menu.py:20",
+   "id": 55
+  },
+  {
+   "size": 16,
+   "text": "continue",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    0,
+    0,
+    0
+   ],
+   "bg": null,
+   "where": "menu.py:20",
+   "id": 56
+  },
+  {
+   "size": 16,
+   "text": "help",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    0,
+    0,
+    0
+   ],
+   "bg": null,
+   "where": "menu.py:20",
+   "id": 57
+  },
+  {
+   "size": 16,
+   "text": "credits",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    0,
+    0,
+    0
+   ],
+   "bg": null,
+   "where": "menu.py:20",
+   "id": 58
+  },
+  {
+   "size": 16,
+   "text": "quit",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    0,
+    0,
+    0
+   ],
+   "bg": null,
+   "where": "menu.py:20",
+   "id": 59
+  },
+  {
+   "size": 16,
+   "text": "yes",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    0,
+    0,
+    0
+   ],
+   "bg": null,
+   "where": "menu.py:20",
+   "id": 60
+  },
+  {
+   "size": 16,
+   "text": "no",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    0,
+    0,
+    0
+   ],
+   "bg": null,
+   "where": "menu.py:20",
+   "id": 61
+  },
+  {
+   "size": 16,
+   "text": "start",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "where": "menu.py:32 (title)",
+   "id": 62
+  },
+  {
+   "size": 16,
+   "text": "start",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    142,
+    68,
+    173
+   ],
+   "bg": null,
+   "where": "menu.py:32 (title)",
+   "id": 63
+  },
+  {
+   "size": 16,
+   "text": "continue",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "where": "menu.py:32 (title)",
+   "id": 64
+  },
+  {
+   "size": 16,
+   "text": "continue",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    142,
+    68,
+    173
+   ],
+   "bg": null,
+   "where": "menu.py:32 (title)",
+   "id": 65
+  },
+  {
+   "size": 16,
+   "text": "help",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "where": "menu.py:32 (title)",
+   "id": 66
+  },
+  {
+   "size": 16,
+   "text": "help",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    142,
+    68,
+    173
+   ],
+   "bg": null,
+   "where": "menu.py:32 (title)",
+   "id": 67
+  },
+  {
+   "size": 16,
+   "text": "credits",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "where": "menu.py:32 (title)",
+   "id": 68
+  },
+  {
+   "size": 16,
+   "text": "credits",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    142,
+    68,
+    173
+   ],
+   "bg": null,
+   "where": "menu.py:32 (title)",
+   "id": 69
+  },
+  {
+   "size": 16,
+   "text": "quit",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "where": "menu.py:32 (title)",
+   "id": 70
+  },
+  {
+   "size": 16,
+   "text": "quit",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    142,
+    68,
+    173
+   ],
+   "bg": null,
+   "where": "menu.py:32 (title)",
+   "id": 71
+  },
+  {
+   "size": 20,
+   "text": "yes",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "where": "menu.py:32 (continue)",
+   "id": 72
+  },
+  {
+   "size": 20,
+   "text": "yes",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    142,
+    68,
+    173
+   ],
+   "bg": null,
+   "where": "menu.py:32 (continue)",
+   "id": 73
+  },
+  {
+   "size": 20,
+   "text": "no",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "where": "menu.py:32 (continue)",
+   "id": 74
+  },
+  {
+   "size": 20,
+   "text": "no",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    142,
+    68,
+    173
+   ],
+   "bg": null,
+   "where": "menu.py:32 (continue)",
+   "id": 75
+  },
+  {
+   "size": 24,
+   "text": "                       DEFEAT HIM                       ",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": [
+    44,
+    62,
+    80
+   ],
+   "where": "game.py:24",
+   "id": 76
+  },
+  {
+   "size": 8,
+   "text": "GO",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "where": "game.py:323",
+   "id": 77
+  },
+  {
+   "size": 8,
+   "text": "!!",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "where": "game.py:323",
+   "id": 78
+  },
+  {
+   "size": 16,
+   "text": "~",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    189,
+    195,
+    199
+   ],
+   "bg": null,
+   "where": "game.py:355",
+   "id": 79
+  },
+  {
+   "size": 24,
+   "text": "-",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    189,
+    195,
+    199
+   ],
+   "bg": null,
+   "where": "game.py:356",
+   "id": 80
+  },
+  {
+   "size": 10,
+   "text": "--",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    192,
+    57,
+    43
+   ],
+   "bg": null,
+   "where": "game.py:357",
+   "id": 81
+  },
+  {
+   "size": 8,
+   "text": "LV",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    192,
+    57,
+    43
+   ],
+   "bg": null,
+   "where": "game.py:358",
+   "id": 82
+  },
+  {
+   "size": 24,
+   "text": "                         1 UP!                         ",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": [
+    44,
+    62,
+    80
+   ],
+   "where": "game.py:359-365",
+   "id": 83
+  },
+  {
+   "size": 24,
+   "text": "                         TIME IS UP                         ",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": [
+    44,
+    62,
+    80
+   ],
+   "where": "game.py:359-365",
+   "id": 84
+  },
+  {
+   "size": 24,
+   "text": "                         YOU DIED                         ",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": [
+    44,
+    62,
+    80
+   ],
+   "where": "game.py:359-365",
+   "id": 85
+  },
+  {
+   "size": 24,
+   "text": "                         PAUSED                         ",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": [
+    44,
+    62,
+    80
+   ],
+   "where": "game.py:359-365",
+   "id": 86
+  },
+  {
+   "size": 24,
+   "text": "                         ONWARD                         ",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": [
+    44,
+    62,
+    80
+   ],
+   "where": "game.py:359-365",
+   "id": 87
+  },
+  {
+   "size": 24,
+   "text": "                     CONGRATULATIONS                     ",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": [
+    44,
+    62,
+    80
+   ],
+   "where": "game.py:359-365",
+   "id": 88
+  },
+  {
+   "size": 24,
+   "text": "                 YOU SAVED YOUR BROTHER                 ",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": [
+    44,
+    62,
+    80
+   ],
+   "where": "game.py:359-365",
+   "id": 89
+  },
+  {
+   "size": 16,
+   "text": "I",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "where": "game.py:434",
+   "id": 90
+  },
+  {
+   "size": 16,
+   "text": "II",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "where": "game.py:434",
+   "id": 91
+  },
+  {
+   "size": 16,
+   "text": "III",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "where": "game.py:434",
+   "id": 92
+  },
+  {
+   "size": 16,
+   "text": "IV",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "where": "game.py:434",
+   "id": 93
+  },
+  {
+   "size": 16,
+   "text": "V",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "where": "game.py:434",
+   "id": 94
+  },
+  {
+   "size": 16,
+   "text": "VI",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "where": "game.py:434",
+   "id": 95
+  },
+  {
+   "size": 16,
+   "text": "VII",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "where": "game.py:434",
+   "id": 96
+  },
+  {
+   "size": 16,
+   "text": "VIII",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "where": "game.py:434",
+   "id": 97
+  },
+  {
+   "size": 16,
+   "text": "IX",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "where": "game.py:434",
+   "id": 98
+  },
+  {
+   "size": 16,
+   "text": "X",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "where": "game.py:434",
+   "id": 99
+  },
+  {
+   "size": 16,
+   "text": "XI",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "where": "game.py:434",
+   "id": 100
+  },
+  {
+   "size": 16,
+   "text": "XII",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "where": "game.py:434",
+   "id": 101
+  },
+  {
+   "size": 16,
+   "text": "XIII",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "where": "game.py:434",
+   "id": 102
+  },
+  {
+   "size": 16,
+   "text": "XIV",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "where": "game.py:434",
+   "id": 103
+  },
+  {
+   "size": 16,
+   "text": "XV",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "where": "game.py:434",
+   "id": 104
+  },
+  {
+   "size": 32,
+   "text": "1",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    189,
+    195,
+    199
+   ],
+   "bg": null,
+   "where": "game.py:620",
+   "id": 105
+  },
+  {
+   "size": 32,
+   "text": "2",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    189,
+    195,
+    199
+   ],
+   "bg": null,
+   "where": "game.py:620",
+   "id": 106
+  },
+  {
+   "size": 32,
+   "text": "3",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    189,
+    195,
+    199
+   ],
+   "bg": null,
+   "where": "game.py:620",
+   "id": 107
+  },
+  {
+   "size": 32,
+   "text": "4",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    189,
+    195,
+    199
+   ],
+   "bg": null,
+   "where": "game.py:620",
+   "id": 108
+  },
+  {
+   "size": 10,
+   "text": "07",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    192,
+    57,
+    43
+   ],
+   "bg": null,
+   "where": "game.py:624-626",
+   "id": 109
+  },
+  {
+   "size": 10,
+   "text": "14",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    192,
+    57,
+    43
+   ],
+   "bg": null,
+   "where": "game.py:624-626",
+   "id": 110
+  },
+  {
+   "size": 10,
+   "text": "21",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    192,
+    57,
+    43
+   ],
+   "bg": null,
+   "where": "game.py:624-626",
+   "id": 111
+  },
+  {
+   "size": 12,
+   "text": "+0",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    192,
+    57,
+    43
+   ],
+   "bg": [
+    189,
+    195,
+    199
+   ],
+   "where": "sprites.py:833",
+   "id": 112
+  },
+  {
+   "size": 12,
+   "text": "+1",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    192,
+    57,
+    43
+   ],
+   "bg": [
+    189,
+    195,
+    199
+   ],
+   "where": "sprites.py:833",
+   "id": 113
+  },
+  {
+   "size": 12,
+   "text": "+2",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    192,
+    57,
+    43
+   ],
+   "bg": [
+    189,
+    195,
+    199
+   ],
+   "where": "sprites.py:833",
+   "id": 114
+  },
+  {
+   "size": 12,
+   "text": "+3",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    192,
+    57,
+    43
+   ],
+   "bg": [
+    189,
+    195,
+    199
+   ],
+   "where": "sprites.py:833",
+   "id": 115
+  },
+  {
+   "size": 14,
+   "text": "LV UP!",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    192,
+    57,
+    43
+   ],
+   "bg": null,
+   "where": "sprites.py:949",
+   "id": 116
+  },
+  {
+   "size": 14,
+   "text": "LV UP!",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    189,
+    195,
+    199
+   ],
+   "bg": null,
+   "where": "sprites.py:950",
+   "id": 117
+  },
+  {
+   "size": 8,
+   "text": " Help me! ",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    44,
+    62,
+    80
+   ],
+   "bg": [
+    236,
+    240,
+    241
+   ],
+   "where": "sprites.py:608,1321",
+   "id": 118
+  },
+  {
+   "size": 10,
+   "text": " Hit me! ",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    44,
+    62,
+    80
+   ],
+   "bg": [
+    236,
+    240,
+    241
+   ],
+   "where": "sprites.py:1265,1321",
+   "id": 119
+  },
+  {
+   "size": 7,
+   "text": " Glistening tokens.",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    44,
+    62,
+    80
+   ],
+   "bg": null,
+   "where": "sprites.py:1339",
+   "id": 120
+  },
+  {
+   "size": 7,
+   "text": " Take them all and you will find",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    44,
+    62,
+    80
+   ],
+   "bg": null,
+   "where": "sprites.py:1339",
+   "id": 121
+  },
+  {
+   "size": 7,
+   "text": " a pleasant surprise.",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    44,
+    62,
+    80
+   ],
+   "bg": null,
+   "where": "sprites.py:1339",
+   "id": 122
+  },
+  {
+   "size": 7,
+   "text": "     Jumping while midair.",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    44,
+    62,
+    80
+   ],
+   "bg": null,
+   "where": "sprites.py:1341",
+   "id": 123
+  },
+  {
+   "size": 7,
+   "text": "     Seems counterintuitive,",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    44,
+    62,
+    80
+   ],
+   "bg": null,
+   "where": "sprites.py:1341",
+   "id": 124
+  },
+  {
+   "size": 7,
+   "text": "     but you start to float.",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    44,
+    62,
+    80
+   ],
+   "bg": null,
+   "where": "sprites.py:1341",
+   "id": 125
+  },
+  {
+   "size": 7,
+   "text": "      With each monster hit,",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    44,
+    62,
+    80
+   ],
+   "bg": null,
+   "where": "sprites.py:1343",
+   "id": 126
+  },
+  {
+   "size": 7,
+   "text": "      experience rises. New",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    44,
+    62,
+    80
+   ],
+   "bg": null,
+   "where": "sprites.py:1343",
+   "id": 127
+  },
+  {
+   "size": 7,
+   "text": "      powers are soon yours.",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    44,
+    62,
+    80
+   ],
+   "bg": null,
+   "where": "sprites.py:1343",
+   "id": 128
+  },
+  {
+   "size": 7,
+   "text": "    Lampposts and hydrants.",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    44,
+    62,
+    80
+   ],
+   "bg": null,
+   "where": "sprites.py:1345",
+   "id": 129
+  },
+  {
+   "size": 7,
+   "text": "    Behind them you are out of",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    44,
+    62,
+    80
+   ],
+   "bg": null,
+   "where": "sprites.py:1345",
+   "id": 130
+  },
+  {
+   "size": 7,
+   "text": "    sight; surprise your foes.",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    44,
+    62,
+    80
+   ],
+   "bg": null,
+   "where": "sprites.py:1345",
+   "id": 131
+  },
+  {
+   "size": 7,
+   "text": "   Blue drops of water.",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    44,
+    62,
+    80
+   ],
+   "bg": null,
+   "where": "sprites.py:1347",
+   "id": 132
+  },
+  {
+   "size": 7,
+   "text": "   Delicious time machines. Ten",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    44,
+    62,
+    80
+   ],
+   "bg": null,
+   "where": "sprites.py:1347",
+   "id": 133
+  },
+  {
+   "size": 7,
+   "text": "   seconds of freedom.",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    44,
+    62,
+    80
+   ],
+   "bg": null,
+   "where": "sprites.py:1347",
+   "id": 134
+  },
+  {
+   "size": 7,
+   "text": "   Your ink is sticky.",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    44,
+    62,
+    80
+   ],
+   "bg": null,
+   "where": "sprites.py:1349",
+   "id": 135
+  },
+  {
+   "size": 7,
+   "text": "   I don't really like it, but",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    44,
+    62,
+    80
+   ],
+   "bg": null,
+   "where": "sprites.py:1349",
+   "id": 136
+  },
+  {
+   "size": 7,
+   "text": "   I hear items do.",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    44,
+    62,
+    80
+   ],
+   "bg": null,
+   "where": "sprites.py:1349",
+   "id": 137
+  },
+  {
+   "size": 7,
+   "text": "   A stylish attack.",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    44,
+    62,
+    80
+   ],
+   "bg": null,
+   "where": "sprites.py:1351",
+   "id": 138
+  },
+  {
+   "size": 7,
+   "text": "   Foes launched at every angle.",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    44,
+    62,
+    80
+   ],
+   "bg": null,
+   "where": "sprites.py:1351",
+   "id": 139
+  },
+  {
+   "size": 7,
+   "text": "   Nets you more XP.",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    44,
+    62,
+    80
+   ],
+   "bg": null,
+   "where": "sprites.py:1351",
+   "id": 140
+  },
+  {
+   "size": 7,
+   "text": "Pulsing enemy orbs.",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    44,
+    62,
+    80
+   ],
+   "bg": null,
+   "where": "sprites.py:1353",
+   "id": 141
+  },
+  {
+   "size": 7,
+   "text": "They hurt; drain your hearts away.",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    44,
+    62,
+    80
+   ],
+   "bg": null,
+   "where": "sprites.py:1353",
+   "id": 142
+  },
+  {
+   "size": 7,
+   "text": "Use a shield of ink.",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    44,
+    62,
+    80
+   ],
+   "bg": null,
+   "where": "sprites.py:1353",
+   "id": 143
+  },
+  {
+   "size": 7,
+   "text": "     You should not be here!",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    44,
+    62,
+    80
+   ],
+   "bg": null,
+   "where": "sprites.py:1355",
+   "id": 144
+  },
+  {
+   "size": 7,
+   "text": "     I don't have a haiku for",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    44,
+    62,
+    80
+   ],
+   "bg": null,
+   "where": "sprites.py:1355",
+   "id": 145
+  },
+  {
+   "size": 7,
+   "text": "     this level! Oh, wait.",
+   "unicode": false,
+   "aa": 1,
+   "fg": [
+    44,
+    62,
+    80
+   ],
+   "bg": null,
+   "where": "sprites.py:1355",
+   "id": 146
+  }
+ ]
+}

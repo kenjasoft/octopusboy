@@ -1,0 +1,1 @@
+{"display":{"bitsize":32,"driver":"windib","flags":0,"masks":[16711680,65280,255,0]},"display_after_set_alpha":{"alpha":255,"flags":73728},"flash":{"alpha":128,"flags":65536,"pixel":[236,240,241,255]},"surface":{"all_zero":true,"alpha":null,"bitsize":32,"colorkey":null,"flags":0,"masks":[16711680,65280,255,0]}}

@@ -1,0 +1,2610 @@
+{
+ "source": "tools/oracle/bake_text.py (pygame 1.9.1 + SDL_ttf 2.0.9 under Wine)",
+ "width": 1440,
+ "height": 2606,
+ "metrics": {
+  "6": {
+   "ascent": 6,
+   "descent": 0,
+   "height": 7,
+   "linesize": 6
+  },
+  "7": {
+   "ascent": 7,
+   "descent": 0,
+   "height": 8,
+   "linesize": 7
+  },
+  "8": {
+   "ascent": 7,
+   "descent": -1,
+   "height": 9,
+   "linesize": 8
+  },
+  "10": {
+   "ascent": 9,
+   "descent": -1,
+   "height": 11,
+   "linesize": 10
+  },
+  "12": {
+   "ascent": 11,
+   "descent": -1,
+   "height": 13,
+   "linesize": 12
+  },
+  "14": {
+   "ascent": 13,
+   "descent": -1,
+   "height": 15,
+   "linesize": 14
+  },
+  "16": {
+   "ascent": 14,
+   "descent": -2,
+   "height": 17,
+   "linesize": 16
+  },
+  "20": {
+   "ascent": 18,
+   "descent": -2,
+   "height": 21,
+   "linesize": 20
+  },
+  "24": {
+   "ascent": 21,
+   "descent": -3,
+   "height": 25,
+   "linesize": 24
+  },
+  "32": {
+   "ascent": 28,
+   "descent": -4,
+   "height": 33,
+   "linesize": 32
+  },
+  "36": {
+   "ascent": 32,
+   "descent": -4,
+   "height": 37,
+   "linesize": 36
+  },
+  "78": {
+   "ascent": 69,
+   "descent": -9,
+   "height": 79,
+   "linesize": 78
+  }
+ },
+ "entries": [
+  {
+   "size": 16,
+   "text": "",
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 0,
+   "w": 1,
+   "h": 17,
+   "mode": "key",
+   "sha1": "46fe3f0a75b18d406d86aca0ed37bb706ed8246b"
+  },
+  {
+   "size": 20,
+   "text": "help",
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": [
+    44,
+    62,
+    80
+   ],
+   "x": 0,
+   "y": 17,
+   "w": 83,
+   "h": 21,
+   "mode": "opaque",
+   "sha1": "956c8b325724df1c73691a72cbf5002d9322ba98"
+  },
+  {
+   "size": 16,
+   "text": "                         move: arrow",
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 38,
+   "w": 576,
+   "h": 17,
+   "mode": "alpha",
+   "sha1": "877b88618f10ade5ec1048f2d421ad3e0edb694e"
+  },
+  {
+   "size": 16,
+   "text": "                                keys",
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 55,
+   "w": 576,
+   "h": 17,
+   "mode": "alpha",
+   "sha1": "4ff97b3dc5dd62fddb09302ca88c5d4d15df0ff1"
+  },
+  {
+   "size": 16,
+   "text": "                         jump: z    ",
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 72,
+   "w": 576,
+   "h": 17,
+   "mode": "alpha",
+   "sha1": "e1f109c1300a2796a4bc9d18c9faff0b6cd6f79b"
+  },
+  {
+   "size": 16,
+   "text": "                           hit: x     ",
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 89,
+   "w": 608,
+   "h": 17,
+   "mode": "alpha",
+   "sha1": "f5ea11bb5c3f8fc65921ebdf56b1cbdc16c4c620"
+  },
+  {
+   "size": 16,
+   "text": "                         pause: enter ",
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 106,
+   "w": 608,
+   "h": 17,
+   "mode": "alpha",
+   "sha1": "e05b8103393df5878b000c2e6d782f125e0f24c5"
+  },
+  {
+   "size": 16,
+   "text": "                         quit: esc  ",
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 123,
+   "w": 576,
+   "h": 17,
+   "mode": "alpha",
+   "sha1": "9119055e96db2c53372ed9f30b7d0279ad799c02"
+  },
+  {
+   "size": 20,
+   "text": "credits",
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": [
+    44,
+    62,
+    80
+   ],
+   "x": 0,
+   "y": 140,
+   "w": 146,
+   "h": 21,
+   "mode": "opaque",
+   "sha1": "4ef9795c47a9283c6681b4ae603c2b6194c065d6"
+  },
+  {
+   "size": 16,
+   "text": "graphics                         ",
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 161,
+   "w": 528,
+   "h": 17,
+   "mode": "alpha",
+   "sha1": "346e86ead95741cffc96b15680c1cf84d2278249"
+  },
+  {
+   "size": 16,
+   "text": "       &                         ",
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 178,
+   "w": 528,
+   "h": 17,
+   "mode": "alpha",
+   "sha1": "6a0573c8419ce4db5db5db68b252c28c7c4be767"
+  },
+  {
+   "size": 16,
+   "text": "   sound                         ",
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 195,
+   "w": 528,
+   "h": 17,
+   "mode": "alpha",
+   "sha1": "c0261d549078e01c20178a6cb54f08f7b323e6c1"
+  },
+  {
+   "size": 16,
+   "text": "    code                         ",
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 212,
+   "w": 528,
+   "h": 17,
+   "mode": "alpha",
+   "sha1": "6df36e1ec14135eb47a9e2563e93bf6616f02622"
+  },
+  {
+   "size": 24,
+   "text": "",
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 246,
+   "w": 1,
+   "h": 25,
+   "mode": "key",
+   "sha1": "ed4a77d1b56a118938788fc53037759b6c501e3d"
+  },
+  {
+   "size": 24,
+   "text": "TOGETHER                  ",
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 271,
+   "w": 624,
+   "h": 25,
+   "mode": "alpha",
+   "sha1": "67ed1ab27f6f88d7591ca6517a688b27741c64cd"
+  },
+  {
+   "size": 24,
+   "text": "YOU AND YOUR              ",
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 296,
+   "w": 624,
+   "h": 25,
+   "mode": "alpha",
+   "sha1": "7f3d1222d06433ca8e01a7ad5c62b43d4db759c8"
+  },
+  {
+   "size": 24,
+   "text": "BROTHER                   ",
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 321,
+   "w": 624,
+   "h": 25,
+   "mode": "alpha",
+   "sha1": "a7ed56002d6fc61a483bd225c7405ee7c89c8c6e"
+  },
+  {
+   "size": 24,
+   "text": "WALK BACK TO              ",
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 346,
+   "w": 624,
+   "h": 25,
+   "mode": "alpha",
+   "sha1": "8ead0ec24278b4d422c78ea0f0bd1a4a77c56386"
+  },
+  {
+   "size": 24,
+   "text": "YOUR LONELY SPOT          ",
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 371,
+   "w": 624,
+   "h": 25,
+   "mode": "alpha",
+   "sha1": "0f79d4dee8265dc4769f842cf2a1416de8a12fe2"
+  },
+  {
+   "size": 24,
+   "text": "ON THE                    ",
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 396,
+   "w": 624,
+   "h": 25,
+   "mode": "alpha",
+   "sha1": "7aadb2c95f56a6c77555f88396627cfdcc91d8d2"
+  },
+  {
+   "size": 24,
+   "text": "SIDEWALK                  ",
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 421,
+   "w": 624,
+   "h": 25,
+   "mode": "alpha",
+   "sha1": "7db5fb89ff5b4b4687e94ab1e416eb04adb72659"
+  },
+  {
+   "size": 24,
+   "text": "HOPING                    ",
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 446,
+   "w": 624,
+   "h": 25,
+   "mode": "alpha",
+   "sha1": "352cb0ee43a270f4a4a3f647957beabbbe3a0119"
+  },
+  {
+   "size": 24,
+   "text": "TO GET SOME               ",
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 471,
+   "w": 624,
+   "h": 25,
+   "mode": "alpha",
+   "sha1": "2315b4bdf2bbb6772083f32001a49c42a6bb23f3"
+  },
+  {
+   "size": 24,
+   "text": "SLEEP BEFORE              ",
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 496,
+   "w": 624,
+   "h": 25,
+   "mode": "alpha",
+   "sha1": "6429e60f88f58537a865667886a0e4cf12a3f579"
+  },
+  {
+   "size": 24,
+   "text": "THE SUN                   ",
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 521,
+   "w": 624,
+   "h": 25,
+   "mode": "alpha",
+   "sha1": "67bf1d65efb131a96322a70b96b75da8a65aa4c1"
+  },
+  {
+   "size": 24,
+   "text": "COMES UP                  ",
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 546,
+   "w": 624,
+   "h": 25,
+   "mode": "alpha",
+   "sha1": "74f569f004c7d3f0ab0a914f6b4929d23d8299bc"
+  },
+  {
+   "size": 24,
+   "text": "                       FIN",
+   "aa": 1,
+   "fg": [
+    44,
+    62,
+    80
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 571,
+   "w": 624,
+   "h": 25,
+   "mode": "alpha",
+   "sha1": "2210a7903f3ea0615f6a31cad9dece7691f0426d"
+  },
+  {
+   "size": 24,
+   "text": "IT IS                    ",
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 596,
+   "w": 600,
+   "h": 25,
+   "mode": "alpha",
+   "sha1": "26798992b60edc1b5ea145ed5e691f9172c90365"
+  },
+  {
+   "size": 24,
+   "text": "A QUIET NIGHT IN THE CITY",
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 621,
+   "w": 600,
+   "h": 25,
+   "mode": "alpha",
+   "sha1": "4858e9b2bdbbf3538f35ff30b03e819e729439c5"
+  },
+  {
+   "size": 24,
+   "text": "YOU                       ",
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 646,
+   "w": 624,
+   "h": 25,
+   "mode": "alpha",
+   "sha1": "da6d78bc59b0ea5a7de36ea03ed2a13cdb18758e"
+  },
+  {
+   "size": 24,
+   "text": "AND YOUR                  ",
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 671,
+   "w": 624,
+   "h": 25,
+   "mode": "alpha",
+   "sha1": "745562d81c0a5d786cf5c50c586f3083ef5b8bb9"
+  },
+  {
+   "size": 24,
+   "text": "ARE ASLEEP                ",
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 696,
+   "w": 624,
+   "h": 25,
+   "mode": "alpha",
+   "sha1": "7b76f459e1ba57a43350ecf50f5ac6a3e02607cc"
+  },
+  {
+   "size": 24,
+   "text": "SUDDENLY       ",
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 721,
+   "w": 360,
+   "h": 25,
+   "mode": "alpha",
+   "sha1": "d21ca13b561fd7b0f3cd2b9c8bd9f27d40d0a5af"
+  },
+  {
+   "size": 24,
+   "text": "AN ABRUPT SOUND",
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 746,
+   "w": 360,
+   "h": 25,
+   "mode": "alpha",
+   "sha1": "41e21a7c62d6e59bff4d010152f6ab2460f1f550"
+  },
+  {
+   "size": 24,
+   "text": "WAKES YOU      ",
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 771,
+   "w": 360,
+   "h": 25,
+   "mode": "alpha",
+   "sha1": "adff482fa5165e5940554633f4713640db250a06"
+  },
+  {
+   "size": 24,
+   "text": "YOUR",
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 796,
+   "w": 96,
+   "h": 25,
+   "mode": "alpha",
+   "sha1": "df11a94433731bb41373294a02b92333eae85f48"
+  },
+  {
+   "size": 24,
+   "text": "BROTHER",
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 821,
+   "w": 168,
+   "h": 25,
+   "mode": "alpha",
+   "sha1": "0db71c38987412038e7d3f919515f9adb7b3be20"
+  },
+  {
+   "size": 24,
+   "text": "HAS",
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 846,
+   "w": 72,
+   "h": 25,
+   "mode": "alpha",
+   "sha1": "6647f23978d59851e3eaed714cdcfdd3e9f0470c"
+  },
+  {
+   "size": 24,
+   "text": "BEEN",
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 871,
+   "w": 96,
+   "h": 25,
+   "mode": "alpha",
+   "sha1": "2f012c17447a687916d7f973eea1209119b130a0"
+  },
+  {
+   "size": 24,
+   "text": "TAKEN",
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 896,
+   "w": 120,
+   "h": 25,
+   "mode": "alpha",
+   "sha1": "7cce16be65f730c1a4a7dbf34f46a2dffe518885"
+  },
+  {
+   "size": 24,
+   "text": "UP AHEAD                ",
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 921,
+   "w": 576,
+   "h": 25,
+   "mode": "alpha",
+   "sha1": "7855e2598a69b314b756d210389b8be78cfa178a"
+  },
+  {
+   "size": 24,
+   "text": "A SINISTER RED FIGURE   ",
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 946,
+   "w": 576,
+   "h": 25,
+   "mode": "alpha",
+   "sha1": "cd3abbb8eb192ed361d514b9b7566987be008f3f"
+  },
+  {
+   "size": 24,
+   "text": "HASTENS AWAY            ",
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 971,
+   "w": 576,
+   "h": 25,
+   "mode": "alpha",
+   "sha1": "89c0be64aaf8fe83ed6c9cc5e52aeb7839513241"
+  },
+  {
+   "size": 24,
+   "text": "WITH YOUR BROTHER IN TOW",
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 996,
+   "w": 576,
+   "h": 25,
+   "mode": "alpha",
+   "sha1": "bec016f5a4c6cba399411af936cb67971588d00f"
+  },
+  {
+   "size": 24,
+   "text": "SAVE YOUR BROTHER",
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 1021,
+   "w": 408,
+   "h": 25,
+   "mode": "alpha",
+   "sha1": "b68097bf6138d697c55637627c2109de072c68ce"
+  },
+  {
+   "size": 24,
+   "text": "GAME OVER",
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 1046,
+   "w": 216,
+   "h": 25,
+   "mode": "alpha",
+   "sha1": "bf10d027cc52182614223303b3115b61775fd119"
+  },
+  {
+   "size": 24,
+   "text": "CONTINUE?",
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 1071,
+   "w": 216,
+   "h": 25,
+   "mode": "alpha",
+   "sha1": "4bf0ae26509b416c3aa885aa042740cb7b8b169d"
+  },
+  {
+   "size": 24,
+   "text": "YOU OPEN YOUR EYES",
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 1096,
+   "w": 432,
+   "h": 25,
+   "mode": "alpha",
+   "sha1": "5d6a6b61249cfb9aa05a51084806f02300f9638b"
+  },
+  {
+   "size": 32,
+   "text": "OctopusBoy",
+   "aa": 1,
+   "fg": [
+    142,
+    68,
+    173
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 1121,
+   "w": 320,
+   "h": 33,
+   "mode": "alpha",
+   "sha1": "ea75a0bcded817558a8139ce582c3364edb0dee6"
+  },
+  {
+   "size": 16,
+   "text": "\u00a9 2015",
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 1171,
+   "w": 96,
+   "h": 17,
+   "mode": "alpha",
+   "sha1": "d86feeca9365c64284da6e6da71e393482ad97ad"
+  },
+  {
+   "size": 6,
+   "text": "z",
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 1188,
+   "w": 6,
+   "h": 7,
+   "mode": "alpha",
+   "sha1": "2be86279f1673a74776e0c5b9b2fd0934060187b"
+  },
+  {
+   "size": 8,
+   "text": "z",
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 1195,
+   "w": 8,
+   "h": 9,
+   "mode": "alpha",
+   "sha1": "556c6c57e8f9d1681d3808c108b0719f586f417b"
+  },
+  {
+   "size": 10,
+   "text": "z",
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 1204,
+   "w": 10,
+   "h": 11,
+   "mode": "alpha",
+   "sha1": "872f973adbf0e0853b7e405d842eedf9b7d27a9a"
+  },
+  {
+   "size": 16,
+   "text": "start",
+   "aa": 1,
+   "fg": [
+    0,
+    0,
+    0
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 1215,
+   "w": 80,
+   "h": 17,
+   "mode": "alpha",
+   "sha1": "19df16a7280fd34418b362f940df028177bde25b"
+  },
+  {
+   "size": 16,
+   "text": "continue",
+   "aa": 1,
+   "fg": [
+    0,
+    0,
+    0
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 1232,
+   "w": 128,
+   "h": 17,
+   "mode": "alpha",
+   "sha1": "440d476e1b63bd9631a064ad9ef8703360224b61"
+  },
+  {
+   "size": 16,
+   "text": "help",
+   "aa": 1,
+   "fg": [
+    0,
+    0,
+    0
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 1249,
+   "w": 64,
+   "h": 17,
+   "mode": "alpha",
+   "sha1": "50eae32ea3de184b5d4346fc2c806e1374fd78c5"
+  },
+  {
+   "size": 16,
+   "text": "credits",
+   "aa": 1,
+   "fg": [
+    0,
+    0,
+    0
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 1266,
+   "w": 112,
+   "h": 17,
+   "mode": "alpha",
+   "sha1": "faf4e69ef86e9019a1622185bbac7cc3305f1bfa"
+  },
+  {
+   "size": 16,
+   "text": "quit",
+   "aa": 1,
+   "fg": [
+    0,
+    0,
+    0
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 1283,
+   "w": 64,
+   "h": 17,
+   "mode": "alpha",
+   "sha1": "5724d822b487b594bc4f1a3233366e9491edfff3"
+  },
+  {
+   "size": 16,
+   "text": "yes",
+   "aa": 1,
+   "fg": [
+    0,
+    0,
+    0
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 1300,
+   "w": 48,
+   "h": 17,
+   "mode": "alpha",
+   "sha1": "8a52390a86effdb638ef32bed8093cfbbbebd6ba"
+  },
+  {
+   "size": 16,
+   "text": "no",
+   "aa": 1,
+   "fg": [
+    0,
+    0,
+    0
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 1317,
+   "w": 32,
+   "h": 17,
+   "mode": "alpha",
+   "sha1": "5b3dec5a7f4c204c27f83d4a4745ca9ab627e36d"
+  },
+  {
+   "size": 16,
+   "text": "start",
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 1334,
+   "w": 80,
+   "h": 17,
+   "mode": "alpha",
+   "sha1": "6d5a551ca2d31d86ac652dab87f6016cbdea36d7"
+  },
+  {
+   "size": 16,
+   "text": "start",
+   "aa": 1,
+   "fg": [
+    142,
+    68,
+    173
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 1351,
+   "w": 80,
+   "h": 17,
+   "mode": "alpha",
+   "sha1": "115a91119b6f341472cbd7b4986ab56e2bd41a94"
+  },
+  {
+   "size": 16,
+   "text": "continue",
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 1368,
+   "w": 128,
+   "h": 17,
+   "mode": "alpha",
+   "sha1": "92e899efb473afd7be23d71016245be275ffbe29"
+  },
+  {
+   "size": 16,
+   "text": "continue",
+   "aa": 1,
+   "fg": [
+    142,
+    68,
+    173
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 1385,
+   "w": 128,
+   "h": 17,
+   "mode": "alpha",
+   "sha1": "3660c99b826dba0f8654136ac837926981f43ed9"
+  },
+  {
+   "size": 16,
+   "text": "help",
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 1402,
+   "w": 64,
+   "h": 17,
+   "mode": "alpha",
+   "sha1": "8cec2eaf94181ecc88e964671fc03549dd4bda08"
+  },
+  {
+   "size": 16,
+   "text": "help",
+   "aa": 1,
+   "fg": [
+    142,
+    68,
+    173
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 1419,
+   "w": 64,
+   "h": 17,
+   "mode": "alpha",
+   "sha1": "20e5fbcd9af4790c5cce6ad0aa5867bb3bb0b4cb"
+  },
+  {
+   "size": 16,
+   "text": "credits",
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 1436,
+   "w": 112,
+   "h": 17,
+   "mode": "alpha",
+   "sha1": "940ebfe76eac0b47adf44bc85dbb38ea7d6695e3"
+  },
+  {
+   "size": 16,
+   "text": "credits",
+   "aa": 1,
+   "fg": [
+    142,
+    68,
+    173
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 1453,
+   "w": 112,
+   "h": 17,
+   "mode": "alpha",
+   "sha1": "92069c7398f1cfbeed363acb0709a9a73c512f1f"
+  },
+  {
+   "size": 16,
+   "text": "quit",
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 1470,
+   "w": 64,
+   "h": 17,
+   "mode": "alpha",
+   "sha1": "49eb37c72c7c5b4e0dc107699c4a77d7a08a4243"
+  },
+  {
+   "size": 16,
+   "text": "quit",
+   "aa": 1,
+   "fg": [
+    142,
+    68,
+    173
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 1487,
+   "w": 64,
+   "h": 17,
+   "mode": "alpha",
+   "sha1": "0b3c1d7fb45dd91748169028cc5172d133ebefee"
+  },
+  {
+   "size": 20,
+   "text": "yes",
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 1504,
+   "w": 63,
+   "h": 21,
+   "mode": "alpha",
+   "sha1": "4c785e8438123b97aab5938dfe1cdd1385599a96"
+  },
+  {
+   "size": 20,
+   "text": "yes",
+   "aa": 1,
+   "fg": [
+    142,
+    68,
+    173
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 1525,
+   "w": 63,
+   "h": 21,
+   "mode": "alpha",
+   "sha1": "b904939d8c9c3e4351948b3e4d47e62432fe5470"
+  },
+  {
+   "size": 20,
+   "text": "no",
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 1546,
+   "w": 42,
+   "h": 21,
+   "mode": "alpha",
+   "sha1": "55df6a9da4137be82bb4467c17e48d0a2ad79d05"
+  },
+  {
+   "size": 20,
+   "text": "no",
+   "aa": 1,
+   "fg": [
+    142,
+    68,
+    173
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 1567,
+   "w": 42,
+   "h": 21,
+   "mode": "alpha",
+   "sha1": "1d53de7363092080e2167e0a33839379f93cf058"
+  },
+  {
+   "size": 24,
+   "text": "                       DEFEAT HIM                       ",
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": [
+    44,
+    62,
+    80
+   ],
+   "x": 0,
+   "y": 1588,
+   "w": 1344,
+   "h": 25,
+   "mode": "opaque",
+   "sha1": "856eb880a4446b5ccd2772aa7c49f8f7e7f66212"
+  },
+  {
+   "size": 8,
+   "text": "GO",
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 1613,
+   "w": 16,
+   "h": 9,
+   "mode": "alpha",
+   "sha1": "c7af069c4bcd857e6e963fe79d212cfd21049e2a"
+  },
+  {
+   "size": 8,
+   "text": "!!",
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 1622,
+   "w": 16,
+   "h": 9,
+   "mode": "alpha",
+   "sha1": "45d2aa407ceeba0f4880cc617c4b1ab72f1f098f"
+  },
+  {
+   "size": 16,
+   "text": "~",
+   "aa": 1,
+   "fg": [
+    189,
+    195,
+    199
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 1631,
+   "w": 16,
+   "h": 17,
+   "mode": "alpha",
+   "sha1": "39c53741aaa33946b9b7317777abd3d69aafa634"
+  },
+  {
+   "size": 24,
+   "text": "-",
+   "aa": 1,
+   "fg": [
+    189,
+    195,
+    199
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 1648,
+   "w": 24,
+   "h": 25,
+   "mode": "alpha",
+   "sha1": "47e6109d7c5aed20a485bba9966885c7e718964a"
+  },
+  {
+   "size": 10,
+   "text": "--",
+   "aa": 1,
+   "fg": [
+    192,
+    57,
+    43
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 1673,
+   "w": 20,
+   "h": 11,
+   "mode": "alpha",
+   "sha1": "35bcc9b2f75e7c04a0ef9cf38e2897e7ecefca87"
+  },
+  {
+   "size": 8,
+   "text": "LV",
+   "aa": 1,
+   "fg": [
+    192,
+    57,
+    43
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 1684,
+   "w": 16,
+   "h": 9,
+   "mode": "alpha",
+   "sha1": "e01f3efc7c7c09b93a24536040fc850426d88a4e"
+  },
+  {
+   "size": 24,
+   "text": "                         1 UP!                         ",
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": [
+    44,
+    62,
+    80
+   ],
+   "x": 0,
+   "y": 1693,
+   "w": 1320,
+   "h": 25,
+   "mode": "opaque",
+   "sha1": "ab23489091fdc5270dd75cbb99f4272c8e356c86"
+  },
+  {
+   "size": 24,
+   "text": "                         TIME IS UP                         ",
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": [
+    44,
+    62,
+    80
+   ],
+   "x": 0,
+   "y": 1718,
+   "w": 1440,
+   "h": 25,
+   "mode": "opaque",
+   "sha1": "da58f78f064b9ccee0cc057eea6481515ae07787"
+  },
+  {
+   "size": 24,
+   "text": "                         YOU DIED                         ",
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": [
+    44,
+    62,
+    80
+   ],
+   "x": 0,
+   "y": 1743,
+   "w": 1392,
+   "h": 25,
+   "mode": "opaque",
+   "sha1": "2cd97000cb243182b7e8af9fbe39bdba4693c371"
+  },
+  {
+   "size": 24,
+   "text": "                         PAUSED                         ",
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": [
+    44,
+    62,
+    80
+   ],
+   "x": 0,
+   "y": 1768,
+   "w": 1344,
+   "h": 25,
+   "mode": "opaque",
+   "sha1": "4ee84122019a51f4887c128dea630a1d1dc2bb0a"
+  },
+  {
+   "size": 24,
+   "text": "                         ONWARD                         ",
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": [
+    44,
+    62,
+    80
+   ],
+   "x": 0,
+   "y": 1793,
+   "w": 1344,
+   "h": 25,
+   "mode": "opaque",
+   "sha1": "d2e43ffe4ff78cd5acafa78db8149f1d620440fe"
+  },
+  {
+   "size": 24,
+   "text": "                     CONGRATULATIONS                     ",
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": [
+    44,
+    62,
+    80
+   ],
+   "x": 0,
+   "y": 1818,
+   "w": 1368,
+   "h": 25,
+   "mode": "opaque",
+   "sha1": "cb46e7c54068068fe69f7eee2c9b42c036f449e0"
+  },
+  {
+   "size": 24,
+   "text": "                 YOU SAVED YOUR BROTHER                 ",
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": [
+    44,
+    62,
+    80
+   ],
+   "x": 0,
+   "y": 1843,
+   "w": 1344,
+   "h": 25,
+   "mode": "opaque",
+   "sha1": "c2429358c05f8c91407bf133e67df4e03c5a01d4"
+  },
+  {
+   "size": 16,
+   "text": "I",
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 1868,
+   "w": 16,
+   "h": 17,
+   "mode": "alpha",
+   "sha1": "1298588c0695a27fbe5c1c4e934c58f725faf7d2"
+  },
+  {
+   "size": 16,
+   "text": "II",
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 1885,
+   "w": 32,
+   "h": 17,
+   "mode": "alpha",
+   "sha1": "f51736b8b3b155443cd424b3e93ee6622a04cf2f"
+  },
+  {
+   "size": 16,
+   "text": "III",
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 1902,
+   "w": 48,
+   "h": 17,
+   "mode": "alpha",
+   "sha1": "bf53548f978cda2763be7f0b52949503691a61e8"
+  },
+  {
+   "size": 16,
+   "text": "IV",
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 1919,
+   "w": 32,
+   "h": 17,
+   "mode": "alpha",
+   "sha1": "7d791f09e6a93040e730da0e920163302ec965f9"
+  },
+  {
+   "size": 16,
+   "text": "V",
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 1936,
+   "w": 16,
+   "h": 17,
+   "mode": "alpha",
+   "sha1": "6eeb8572efb152e77fc48d7b33e83aeadc001dd0"
+  },
+  {
+   "size": 16,
+   "text": "VI",
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 1953,
+   "w": 32,
+   "h": 17,
+   "mode": "alpha",
+   "sha1": "1a6b5b1f2f6789ae6c0a91de7cbbacd5960623cd"
+  },
+  {
+   "size": 16,
+   "text": "VII",
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 1970,
+   "w": 48,
+   "h": 17,
+   "mode": "alpha",
+   "sha1": "a56510daffd8ada239ecaf7e44303de3372e89d3"
+  },
+  {
+   "size": 16,
+   "text": "VIII",
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 1987,
+   "w": 64,
+   "h": 17,
+   "mode": "alpha",
+   "sha1": "b103727049dfe45870016fbfe85b177aab043412"
+  },
+  {
+   "size": 16,
+   "text": "IX",
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 2004,
+   "w": 32,
+   "h": 17,
+   "mode": "alpha",
+   "sha1": "f5e5f603b49b98552fed714025d20dfed82aed14"
+  },
+  {
+   "size": 16,
+   "text": "X",
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 2021,
+   "w": 16,
+   "h": 17,
+   "mode": "alpha",
+   "sha1": "4e920b4b116bfefc7eae3d66b2181f5ce334a891"
+  },
+  {
+   "size": 16,
+   "text": "XI",
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 2038,
+   "w": 32,
+   "h": 17,
+   "mode": "alpha",
+   "sha1": "dab8d42fa7f6ac843490aec3ce7c841bf2aaa8f2"
+  },
+  {
+   "size": 16,
+   "text": "XII",
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 2055,
+   "w": 48,
+   "h": 17,
+   "mode": "alpha",
+   "sha1": "4f5f15cb7aec2b9f09cb3e5d4d5bd069160df3dc"
+  },
+  {
+   "size": 16,
+   "text": "XIII",
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 2072,
+   "w": 64,
+   "h": 17,
+   "mode": "alpha",
+   "sha1": "20495bf9c5ce747907e219ddd0fdb36958a698ae"
+  },
+  {
+   "size": 16,
+   "text": "XIV",
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 2089,
+   "w": 48,
+   "h": 17,
+   "mode": "alpha",
+   "sha1": "296313d33fa9670b71e42ebf11ed425f14c56f39"
+  },
+  {
+   "size": 16,
+   "text": "XV",
+   "aa": 1,
+   "fg": [
+    236,
+    240,
+    241
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 2106,
+   "w": 32,
+   "h": 17,
+   "mode": "alpha",
+   "sha1": "87209e00e008d49cf02dfc1e8f374d7b0d1e72c0"
+  },
+  {
+   "size": 32,
+   "text": "1",
+   "aa": 1,
+   "fg": [
+    189,
+    195,
+    199
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 2123,
+   "w": 32,
+   "h": 33,
+   "mode": "alpha",
+   "sha1": "2195ab44258711fd88c9f617e61733c6f325320b"
+  },
+  {
+   "size": 32,
+   "text": "2",
+   "aa": 1,
+   "fg": [
+    189,
+    195,
+    199
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 2156,
+   "w": 32,
+   "h": 33,
+   "mode": "alpha",
+   "sha1": "0a1334905c000a8d435407d7694d78fdfd391e9e"
+  },
+  {
+   "size": 32,
+   "text": "3",
+   "aa": 1,
+   "fg": [
+    189,
+    195,
+    199
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 2189,
+   "w": 32,
+   "h": 33,
+   "mode": "alpha",
+   "sha1": "002ec11acb822e48c089405b67bdce80998252f2"
+  },
+  {
+   "size": 32,
+   "text": "4",
+   "aa": 1,
+   "fg": [
+    189,
+    195,
+    199
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 2222,
+   "w": 32,
+   "h": 33,
+   "mode": "alpha",
+   "sha1": "87f810812f4febdeb48d8ec11ab29e97787d4d5a"
+  },
+  {
+   "size": 10,
+   "text": "07",
+   "aa": 1,
+   "fg": [
+    192,
+    57,
+    43
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 2255,
+   "w": 21,
+   "h": 11,
+   "mode": "alpha",
+   "sha1": "b964c9626939117801af1e50bda9d2d9d1e36da1"
+  },
+  {
+   "size": 10,
+   "text": "14",
+   "aa": 1,
+   "fg": [
+    192,
+    57,
+    43
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 2266,
+   "w": 20,
+   "h": 11,
+   "mode": "alpha",
+   "sha1": "67bf77b5dc6c6b9c3f7b3c29af56d7403e046eb2"
+  },
+  {
+   "size": 10,
+   "text": "21",
+   "aa": 1,
+   "fg": [
+    192,
+    57,
+    43
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 2277,
+   "w": 20,
+   "h": 11,
+   "mode": "alpha",
+   "sha1": "e26da67b3932c70fe6af9c6976547657b749e54b"
+  },
+  {
+   "size": 12,
+   "text": "+0",
+   "aa": 1,
+   "fg": [
+    192,
+    57,
+    43
+   ],
+   "bg": [
+    189,
+    195,
+    199
+   ],
+   "x": 0,
+   "y": 2288,
+   "w": 25,
+   "h": 13,
+   "mode": "opaque",
+   "sha1": "7fbb61c37861b94802f62e305f6a192bca34766b"
+  },
+  {
+   "size": 12,
+   "text": "+1",
+   "aa": 1,
+   "fg": [
+    192,
+    57,
+    43
+   ],
+   "bg": [
+    189,
+    195,
+    199
+   ],
+   "x": 0,
+   "y": 2301,
+   "w": 24,
+   "h": 13,
+   "mode": "opaque",
+   "sha1": "8fc95b3bd9e3927faff0e3b465856fe76a01fcb0"
+  },
+  {
+   "size": 12,
+   "text": "+2",
+   "aa": 1,
+   "fg": [
+    192,
+    57,
+    43
+   ],
+   "bg": [
+    189,
+    195,
+    199
+   ],
+   "x": 0,
+   "y": 2314,
+   "w": 25,
+   "h": 13,
+   "mode": "opaque",
+   "sha1": "e669b49d1158ddb9e813d8b1baed2a8ffb0ed015"
+  },
+  {
+   "size": 12,
+   "text": "+3",
+   "aa": 1,
+   "fg": [
+    192,
+    57,
+    43
+   ],
+   "bg": [
+    189,
+    195,
+    199
+   ],
+   "x": 0,
+   "y": 2327,
+   "w": 25,
+   "h": 13,
+   "mode": "opaque",
+   "sha1": "4e10dc209bf62f1a43400a0911328c1da936f51f"
+  },
+  {
+   "size": 14,
+   "text": "LV UP!",
+   "aa": 1,
+   "fg": [
+    192,
+    57,
+    43
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 2340,
+   "w": 83,
+   "h": 15,
+   "mode": "alpha",
+   "sha1": "bcf96e3c87e533252f500f5328d42272863e6fa4"
+  },
+  {
+   "size": 14,
+   "text": "LV UP!",
+   "aa": 1,
+   "fg": [
+    189,
+    195,
+    199
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 2355,
+   "w": 83,
+   "h": 15,
+   "mode": "alpha",
+   "sha1": "7f57e0053fdf9a213b3c6b03a9560cfd9248a061"
+  },
+  {
+   "size": 8,
+   "text": " Help me! ",
+   "aa": 1,
+   "fg": [
+    44,
+    62,
+    80
+   ],
+   "bg": [
+    236,
+    240,
+    241
+   ],
+   "x": 0,
+   "y": 2370,
+   "w": 80,
+   "h": 9,
+   "mode": "opaque",
+   "sha1": "e27a262b632d361216b73ea5baa1a7e63b19b6c9"
+  },
+  {
+   "size": 10,
+   "text": " Hit me! ",
+   "aa": 1,
+   "fg": [
+    44,
+    62,
+    80
+   ],
+   "bg": [
+    236,
+    240,
+    241
+   ],
+   "x": 0,
+   "y": 2379,
+   "w": 90,
+   "h": 11,
+   "mode": "opaque",
+   "sha1": "3dc921d69f2bc4e6e669ab5d5f63828661ae1338"
+  },
+  {
+   "size": 7,
+   "text": " Glistening tokens.",
+   "aa": 1,
+   "fg": [
+    44,
+    62,
+    80
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 2390,
+   "w": 136,
+   "h": 8,
+   "mode": "alpha",
+   "sha1": "f88e3c227100ba60b7fcd07628d4dc454db8c409"
+  },
+  {
+   "size": 7,
+   "text": " Take them all and you will find",
+   "aa": 1,
+   "fg": [
+    44,
+    62,
+    80
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 2398,
+   "w": 230,
+   "h": 8,
+   "mode": "alpha",
+   "sha1": "05b5fb00f4770697454a590ae85cea226b8327bb"
+  },
+  {
+   "size": 7,
+   "text": " a pleasant surprise.",
+   "aa": 1,
+   "fg": [
+    44,
+    62,
+    80
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 2406,
+   "w": 149,
+   "h": 8,
+   "mode": "alpha",
+   "sha1": "3f415496b73b3f9611ba63d6e3719ca13354ca07"
+  },
+  {
+   "size": 7,
+   "text": "     Jumping while midair.",
+   "aa": 1,
+   "fg": [
+    44,
+    62,
+    80
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 2414,
+   "w": 187,
+   "h": 8,
+   "mode": "alpha",
+   "sha1": "5c83ce3df80ca7e2ce981494c4b7ab441bac923f"
+  },
+  {
+   "size": 7,
+   "text": "     Seems counterintuitive,",
+   "aa": 1,
+   "fg": [
+    44,
+    62,
+    80
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 2422,
+   "w": 199,
+   "h": 8,
+   "mode": "alpha",
+   "sha1": "4351bc75e674cd480c52e314b6b143331117cb85"
+  },
+  {
+   "size": 7,
+   "text": "     but you start to float.",
+   "aa": 1,
+   "fg": [
+    44,
+    62,
+    80
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 2430,
+   "w": 197,
+   "h": 8,
+   "mode": "alpha",
+   "sha1": "130920c2fe463ab71549875cc8ffad304fe36f4a"
+  },
+  {
+   "size": 7,
+   "text": "      With each monster hit,",
+   "aa": 1,
+   "fg": [
+    44,
+    62,
+    80
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 2438,
+   "w": 198,
+   "h": 8,
+   "mode": "alpha",
+   "sha1": "81c7064e2307849b0650bd6c7698e4aab93d3a5e"
+  },
+  {
+   "size": 7,
+   "text": "      experience rises. New",
+   "aa": 1,
+   "fg": [
+    44,
+    62,
+    80
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 2446,
+   "w": 191,
+   "h": 8,
+   "mode": "alpha",
+   "sha1": "b65126f6eb230775273505dbf506c98405b41534"
+  },
+  {
+   "size": 7,
+   "text": "      powers are soon yours.",
+   "aa": 1,
+   "fg": [
+    44,
+    62,
+    80
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 2454,
+   "w": 196,
+   "h": 8,
+   "mode": "alpha",
+   "sha1": "69e875795774b8f1e810a5f61e8d13f49d4a1161"
+  },
+  {
+   "size": 7,
+   "text": "    Lampposts and hydrants.",
+   "aa": 1,
+   "fg": [
+    44,
+    62,
+    80
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 2462,
+   "w": 189,
+   "h": 8,
+   "mode": "alpha",
+   "sha1": "2f43612215a09a47f10b6c3f5f49f96f59a72caf"
+  },
+  {
+   "size": 7,
+   "text": "    Behind them you are out of",
+   "aa": 1,
+   "fg": [
+    44,
+    62,
+    80
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 2470,
+   "w": 211,
+   "h": 8,
+   "mode": "alpha",
+   "sha1": "43b99fca0c35ea836058536c2572b8335b584b12"
+  },
+  {
+   "size": 7,
+   "text": "    sight; surprise your foes.",
+   "aa": 1,
+   "fg": [
+    44,
+    62,
+    80
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 2478,
+   "w": 212,
+   "h": 8,
+   "mode": "alpha",
+   "sha1": "20cf114c9e3d83279eb5f4ee594949f54fd9636d"
+  },
+  {
+   "size": 7,
+   "text": "   Blue drops of water.",
+   "aa": 1,
+   "fg": [
+    44,
+    62,
+    80
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 2486,
+   "w": 162,
+   "h": 8,
+   "mode": "alpha",
+   "sha1": "02993b81fe5a1ed975c45412d8e55718a480aa6b"
+  },
+  {
+   "size": 7,
+   "text": "   Delicious time machines. Ten",
+   "aa": 1,
+   "fg": [
+    44,
+    62,
+    80
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 2494,
+   "w": 222,
+   "h": 8,
+   "mode": "alpha",
+   "sha1": "9dda8d5a2b493f75be01ffd6807be153977b9ed6"
+  },
+  {
+   "size": 7,
+   "text": "   seconds of freedom.",
+   "aa": 1,
+   "fg": [
+    44,
+    62,
+    80
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 2502,
+   "w": 154,
+   "h": 8,
+   "mode": "alpha",
+   "sha1": "5d853fa87ebcadb000c0184a5d55c38bfeea5f0a"
+  },
+  {
+   "size": 7,
+   "text": "   Your ink is sticky.",
+   "aa": 1,
+   "fg": [
+    44,
+    62,
+    80
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 2510,
+   "w": 157,
+   "h": 8,
+   "mode": "alpha",
+   "sha1": "5a5448309aa3503cc3548788ff37de26541936f7"
+  },
+  {
+   "size": 7,
+   "text": "   I don't really like it, but",
+   "aa": 1,
+   "fg": [
+    44,
+    62,
+    80
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 2518,
+   "w": 215,
+   "h": 8,
+   "mode": "alpha",
+   "sha1": "9ae9fd4039d6fa9105b96c34f90fd25e542988d2"
+  },
+  {
+   "size": 7,
+   "text": "   I hear items do.",
+   "aa": 1,
+   "fg": [
+    44,
+    62,
+    80
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 2526,
+   "w": 134,
+   "h": 8,
+   "mode": "alpha",
+   "sha1": "43893021bab6e44eb7ade89ebbd39bd7f9103a65"
+  },
+  {
+   "size": 7,
+   "text": "   A stylish attack.",
+   "aa": 1,
+   "fg": [
+    44,
+    62,
+    80
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 2534,
+   "w": 142,
+   "h": 8,
+   "mode": "alpha",
+   "sha1": "f8ffa977e3b4bbb878bbfe52f280a6738154ab39"
+  },
+  {
+   "size": 7,
+   "text": "   Foes launched at every angle.",
+   "aa": 1,
+   "fg": [
+    44,
+    62,
+    80
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 2542,
+   "w": 226,
+   "h": 8,
+   "mode": "alpha",
+   "sha1": "8a7432ccb520d74157ef6522ae7f57bc10d9146f"
+  },
+  {
+   "size": 7,
+   "text": "   Nets you more XP.",
+   "aa": 1,
+   "fg": [
+    44,
+    62,
+    80
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 2550,
+   "w": 140,
+   "h": 8,
+   "mode": "alpha",
+   "sha1": "bae038b6bfd8e62592ee65e247015fbbcbab1d22"
+  },
+  {
+   "size": 7,
+   "text": "Pulsing enemy orbs.",
+   "aa": 1,
+   "fg": [
+    44,
+    62,
+    80
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 2558,
+   "w": 135,
+   "h": 8,
+   "mode": "alpha",
+   "sha1": "f47a723bc2888c0e4c8c05dcb3a3e8a04b866b6c"
+  },
+  {
+   "size": 7,
+   "text": "They hurt; drain your hearts away.",
+   "aa": 1,
+   "fg": [
+    44,
+    62,
+    80
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 2566,
+   "w": 239,
+   "h": 8,
+   "mode": "alpha",
+   "sha1": "ab8b3baafd64c0188c5442f7ec98ff93db0091a6"
+  },
+  {
+   "size": 7,
+   "text": "Use a shield of ink.",
+   "aa": 1,
+   "fg": [
+    44,
+    62,
+    80
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 2574,
+   "w": 143,
+   "h": 8,
+   "mode": "alpha",
+   "sha1": "53ecb7d554cd007d386c1be82d89e8703513a6d3"
+  },
+  {
+   "size": 7,
+   "text": "     You should not be here!",
+   "aa": 1,
+   "fg": [
+    44,
+    62,
+    80
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 2582,
+   "w": 198,
+   "h": 8,
+   "mode": "alpha",
+   "sha1": "9a91067fee5d0d141398037bda8432cc9390af57"
+  },
+  {
+   "size": 7,
+   "text": "     I don't have a haiku for",
+   "aa": 1,
+   "fg": [
+    44,
+    62,
+    80
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 2590,
+   "w": 204,
+   "h": 8,
+   "mode": "alpha",
+   "sha1": "9612551270d2c0b39afee49fabe4ff04e28df67b"
+  },
+  {
+   "size": 7,
+   "text": "     this level! Oh, wait.",
+   "aa": 1,
+   "fg": [
+    44,
+    62,
+    80
+   ],
+   "bg": null,
+   "x": 0,
+   "y": 2598,
+   "w": 187,
+   "h": 8,
+   "mode": "alpha",
+   "sha1": "aca72cb508c2ceeef3c8b64e278352dc2bd400d0"
+  }
+ ]
+}
