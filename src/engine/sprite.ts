@@ -38,6 +38,11 @@ export class Sprite {
 
   update(): void {}
 
+  /** sprite.py:186-191 `alive()`: True while the sprite belongs to any group. */
+  alive(): boolean {
+    return this.__g.size !== 0;
+  }
+
   /** sprite.py:165-176. */
   kill(): void {
     for (const c of [...this.__g.keys()]) c.remove_internal(this);
