@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="./content/coinicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OctopusBoy</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+      #screen {
+        position: absolute; left: 50%; top: 50%;
+        width: 640px; height: 480px; margin: -240px 0 0 -320px;
+        display: block; image-rendering: pixelated; cursor: none;
+      }
+      #hint {
+        position: absolute; left: 0; right: 0; top: calc(50% + 252px);
+        text-align: center; color: #808080; font: 14px/1 sans-serif; user-select: none;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="screen" width="640" height="480"></canvas>
+    <div id="hint" hidden>click to play</div>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>
