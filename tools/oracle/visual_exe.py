@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 # Phase 6 visual check, step 1: drive the real shipped exe under Wine.
 #
-# Usage: tools/oracle/visual_exe.sh OUT_DIR  (it runs this file through run.sh)
+# Usage: tools/oracle/visual_exe.sh OUT_DIR [tour|startup|cont]  (it runs this file through run.sh)
 #
 # Starts a COPY of dist/OctopusBoy.exe ($ORACLE_HOME/exe, made by
 # setup_oracle.sh, without sav.sav: the exe writes content/sav.sav), finds its window, and posts key
@@ -41,7 +41,23 @@ STARTUP = [('wait', 2000), ('snap', 't02')] + sum(
     ([('wait', 2000), ('snap', 't%02d' % (2 * i))] for i in range(2, 11)), []) + [
     ('tap', 'escape'), ('wait', 1500)]
 
-STEP_SETS = {'tour': TOUR, 'startup': STARTUP}
+# Continue tour (Phase 6): visual_exe.sh writes OB_SAVE as content/sav.sav first.
+# Menu "continue" is one item below "start". Then the level intro banner, the
+# level, pause, and snaps every 2.5 s while the idle player dies (falls, time-out
+# or forced scroll): death banners, GAME OVER, stats and CONTINUE?. Return after
+# c12 and c16 leaves GAME OVER and the stats (in a level it only pauses).
+CONT = [
+    ('wait', 18000), ('snap', 'title'),
+    ('tap', 'down'), ('wait', 300), ('snap', 'menu-continue'),
+    ('tap', 'return'), ('wait', 1000), ('snap', 'intro'),
+    ('wait', 2500), ('snap', 'level'),
+    ('tap', 'return'), ('wait', 800), ('snap', 'pause'),
+    ('tap', 'return'), ('wait', 300),
+] + sum(([('wait', 2500), ('snap', 'c%02d' % i)] + ([('tap', 'return')] if i in (12, 16) else [])
+         for i in range(1, 25)), []) + [
+    ('tap', 'escape'), ('wait', 1000), ('tap', 'escape'), ('wait', 1000), ('tap', 'escape'), ('wait', 1500)]
+
+STEP_SETS = {'tour': TOUR, 'startup': STARTUP, 'cont': CONT}
 
 
 def main():

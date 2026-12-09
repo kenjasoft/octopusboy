@@ -1,6 +1,8 @@
 #!/bin/bash
 # Phase 6 visual check: run the real exe (visual_exe.py) and capture its window.
-# Usage: tools/oracle/visual_exe.sh OUT_DIR [tour|startup]
+# Usage: [OB_SAVE=TEXT] tools/oracle/visual_exe.sh OUT_DIR [tour|startup|cont]
+# OB_SAVE: the sav.sav text to write into the exe copy first (e.g. mQ== = level 6);
+# without it, the save that the exe copy has stays.
 #
 # Each capture uses `screencapture -l <id>`: one window only, never the screen.
 # The id comes from winid.swift, which accepts exactly one on-screen Wine window
@@ -16,6 +18,7 @@ EXE="$ORACLE_HOME/exe/OctopusBoy.exe"
 WINID="$ROOT/oracle-out/winid"
 [ -x "$WINID" ] && [ "$WINID" -nt "$HERE/winid.swift" ] || swiftc -O -o "$WINID" "$HERE/winid.swift"
 rm -f "$OUT"/*.ack "$OUT"/*.png
+if [ -n "${OB_SAVE:-}" ]; then printf '%s' "$OB_SAVE" > "$ORACLE_HOME/exe/content/sav.sav"; fi
 
 "$HERE/run.sh" visual_exe.py --out "$OUT" --exe "$(winepath -w "$EXE" 2>/dev/null)" --steps "${2:-tour}" | while IFS= read -r line; do
   line="${line%$'\r'}"
