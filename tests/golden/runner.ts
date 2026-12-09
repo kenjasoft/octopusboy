@@ -11,7 +11,7 @@ import { PygameError } from '../../src/engine/pg.ts';
 import { PyIndexError, PyValueError } from '../../src/engine/pymath.ts';
 import { StopRun, type RunState } from '../../src/engine/scheduler.ts';
 import { MemoryStore } from '../../src/engine/storage.ts';
-import { toRGB } from '../../src/engine/surface.ts';
+import { toRGB, type Surface } from '../../src/engine/surface.ts';
 import { PyAttributeError } from '../../src/game/py.ts';
 import { Runtime } from '../../src/game/runtime.ts';
 import { NodeAssets } from '../helpers/assets.ts';
@@ -28,6 +28,8 @@ export interface RunOptions {
   noHash?: boolean;
   onFlip?: (index: number, vtime: number) => void;
   maxVtime?: number;
+  /** A shared content.load_image cache (the browser's page-wide cache). */
+  imageCache?: Map<string, Surface>;
 }
 
 export interface RunResult {
@@ -106,7 +108,7 @@ let assets: NodeAssets | null = null;
 export function runHeadless(opts: RunOptions = {}): RunResult {
   assets ??= new NodeAssets();
   const store = new MemoryStore(opts.save ?? null);
-  const rt = new Runtime(assets, new NullMixer(), { seed: opts.seed ?? 0, save: store });
+  const rt = new Runtime(assets, new NullMixer(), { seed: opts.seed ?? 0, save: store, imageCache: opts.imageCache });
   rt.pg.ev.loadReplay(opts.replay ?? []);
   opts.onRuntime?.(rt);
   const frames: string[] = [];

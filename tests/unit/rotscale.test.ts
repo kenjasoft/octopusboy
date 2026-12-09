@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { flip, rotate, scale, Surface, toRGBA, withColorkey } from '../../src/engine/surface.ts';
+import { ROTATE } from '../../src/engine/mathtable.ts';
 import { loadImage } from '../helpers/assets.ts';
 import { fixture, sha16 } from '../helpers/fixtures.ts';
 
@@ -46,5 +47,53 @@ describe('transform.rotate / transform.scale vs pygame 1.9.1 (rotscale.json)', (
       }
     }
     expect(out).toEqual(singles);
+  });
+});
+
+describe('rotate: the per-row interval path equals the per-pixel loop', () => {
+  // The plain loop of transform.c rotate() (as in src/engine/surface.ts before the
+  // interval fast path), with the same sin/cos inputs taken from rotate() itself.
+  function plain(src: Surface, sangle: number, cangle: number, dw: number, dh: number): Uint32Array {
+    const bg = src.kind === 'alpha' ? (src.px[0] & 0x00ffffff) >>> 0 : src.px[0];
+    const out = new Uint32Array(dw * dh);
+    const ccy = Math.trunc(dh / 2);
+    const xd = (src.w - dw) << 15;
+    const yd = (src.h - dh) << 15;
+    const isin = Math.trunc(sangle * 65536);
+    const icos = Math.trunc(cangle * 65536);
+    const ax = ((dw << 15) - Math.trunc(cangle * ((dw - 1) << 15))) | 0;
+    const ay = ((dh << 15) - Math.trunc(sangle * ((dw - 1) << 15))) | 0;
+    const xmax = (src.w << 16) - 1;
+    const ymax = (src.h << 16) - 1;
+    let o = 0;
+    for (let yy = 0; yy < dh; yy++) {
+      let dx = (ax + Math.imul(isin, ccy - yy) + xd) | 0;
+      let dy = (ay - Math.imul(icos, ccy - yy) + yd) | 0;
+      for (let xx = 0; xx < dw; xx++) {
+        out[o++] = dx < 0 || dy < 0 || dx > xmax || dy > ymax ? bg : src.px[(dy >> 16) * src.w + (dx >> 16)];
+        dx = (dx + icos) | 0;
+        dy = (dy + isin) | 0;
+      }
+    }
+    return out;
+  }
+
+  it('on random sizes and angles, incl. 359/181/271 and large images', () => {
+    let x = 3;
+    const rnd = (): number => (x = (Math.imul(x, 1103515245) + 12345) >>> 0);
+    const angles = [359, 181, 271, 1, 45, 89.5, 91, 135, 179, 200, 269, 300, 333.25, -17, 721];
+    for (let t = 0; t < 60; t++) {
+      const w = 1 + (rnd() % (t < 50 ? 90 : 700));
+      const h = 1 + (rnd() % (t < 50 ? 90 : 700));
+      const src = new Surface(w, h, 'alpha', new Uint32Array(w * h).map(() => rnd()));
+      const angle = angles[t % angles.length];
+      const got = rotate(src, angle);
+      const f = Math.fround(angle);
+      const rad = f * 0.01745329251994329;
+      // The game angles take sin/cos from the oracle table, as rotate() does.
+      const tab = ROTATE.find((r) => r[0] === f);
+      const want = plain(src, tab ? tab[2] : Math.sin(rad), tab ? tab[3] : Math.cos(rad), got.w, got.h);
+      expect(got.px, `${w}x${h} angle ${angle}`).toEqual(want);
+    }
   });
 });

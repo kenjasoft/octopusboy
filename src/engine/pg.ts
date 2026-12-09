@@ -136,7 +136,7 @@ export class PG {
       }
       const src = s;
       return {
-        convert_alpha: (): Surface => new Surface(src.w, src.h, src.kind, src.px.slice(), src.colorkey),
+        convert_alpha: (): Surface => src.freshCopy(),
       };
     },
   };

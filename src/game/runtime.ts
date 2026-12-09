@@ -4,7 +4,7 @@
 // Enemy.player, Pole.images, ...) reset on relaunch (PLAN.md Phase 3).
 // The save file (content/sav.sav) is the caller's SaveStore: it survives a relaunch.
 // No DOM access here.
-import type { MixerBackend } from '../engine/mixer.ts';
+import { NullMixer, type MixerBackend } from '../engine/mixer.ts';
 import { PG, type AssetSource } from '../engine/pg.ts';
 import { PyRandom } from '../engine/random.ts';
 import { Scheduler } from '../engine/scheduler.ts';
@@ -27,6 +27,25 @@ export interface RuntimeOptions {
   save?: SaveStore;
   /** DEV CHEAT (`?invincible` in `npm run dev` only): infinite hearts, a hit does not take one. */
   invincible?: boolean;
+  /**
+   * The content.load_image cache (performance only, PLAN.md Phase 3): pass one map
+   * to share it across launches (the browser fills it before the gate with
+   * warmImageCache). Default: a new map for this launch.
+   */
+  imageCache?: Map<string, Surface>;
+}
+
+/**
+ * Fill `cache` with the load_image result of each file, through the game's own
+ * content.load_image (same code, same pixels), and compute each blit cache.
+ * The browser calls it once per page, before the gate opens.
+ */
+export function warmImageCache(assets: AssetSource, cache: Map<string, Surface>, files: readonly string[]): void {
+  const rt = new Runtime(assets, new NullMixer(), { seed: 0, imageCache: cache });
+  for (const f of files) {
+    rt.content.load_image(f);
+    cache.get(rt.content.filepath(f))!.prepareBlit();
+  }
 }
 
 export class Runtime {
@@ -34,7 +53,7 @@ export class Runtime {
   /** The process-wide Python `random` module state. */
   readonly random: PyRandom;
   /** Performance cache for content.load_image (scaled results; callers get copies). */
-  readonly imageCache = new Map<string, Surface>();
+  readonly imageCache: Map<string, Surface>;
   /** DEV CHEAT, see RuntimeOptions.invincible. Always false in tests and in the production build. */
   readonly invincible: boolean;
 
@@ -55,6 +74,7 @@ export class Runtime {
     this.pg = new PG(assets, backend, opts.save ?? new MemoryStore());
     this.random = new PyRandom(opts.seed);
     this.invincible = opts.invincible ?? false;
+    this.imageCache = opts.imageCache ?? new Map();
     this.content = content_module(this);
     this.globals = globals_module();
     this.sprites = sprites_module(this);

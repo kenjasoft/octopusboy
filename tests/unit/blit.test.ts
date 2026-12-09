@@ -70,6 +70,73 @@ describe('per-surface alpha XRGB → XRGB (surfalpha.json)', () => {
       expect([a, sha16(toRGB(d)), s.get_flags(), s.get_alpha()]).toEqual([a, h, flags, alpha]);
     }
   });
+  it('the solid-colour and alpha-128 fast paths equal the formula for every alpha, clipped too', () => {
+    // Performance paths of blitSdl (PLAN.md rule 9): a filled source uses per-channel
+    // tables, alpha 128 a 3-channel average; both must give d + ((s-d)*a >> 8).
+    let x = 1;
+    const rnd = (): number => (x = (Math.imul(x, 1103515245) + 12345) >>> 0);
+    const base = new Uint32Array(40 * 30).map(() => rnd());
+    const mixed = new Uint32Array(24 * 20).map(() => rnd() & 0xffffff);
+    for (let a = 0; a < 256; a++) {
+      for (const solid of [true, false]) {
+        const s = new Surface(24, 20, 'opaque', solid ? new Uint32Array(24 * 20).fill(0x8e44ad) : mixed.slice());
+        s.set_alpha(a);
+        const d = new Surface(40, 30, 'opaque', base.slice());
+        d.blit(s, [-3, 17]); // clipped on the left and at the bottom
+        for (let y = 0; y < 30; y++) {
+          for (let xx = 0; xx < 40; xx++) {
+            const dp = base[y * 40 + xx];
+            let want = dp;
+            const sx = xx + 3;
+            const sy = y - 17;
+            if (a !== 0 && sx >= 0 && sx < 24 && sy >= 0 && sy < 20) {
+              const sp = s.px[sy * 24 + sx];
+              const ch = (k: number) => {
+                const dc = (dp >>> k) & 255;
+                return (dc + (((((sp >>> k) & 255) - dc) * a) >> 8)) << k;
+              };
+              want = a === 255 ? sp : ((dp & 0xff000000) | ch(16) | ch(8) | ch(0)) >>> 0;
+            }
+            if (d.px[y * 40 + xx] !== want) throw new Error(`a ${a} solid ${solid} at ${xx},${y}: ${d.px[y * 40 + xx].toString(16)} != ${want.toString(16)}`);
+          }
+        }
+      }
+    }
+  });
+  it('the per-row run path (from the 2nd blit) equals the per-pixel loop (1st blit), clipped too', () => {
+    let x = 7;
+    const rnd = (): number => (x = (Math.imul(x, 1103515245) + 12345) >>> 0);
+    for (let t = 0; t < 40; t++) {
+      const w = 1 + (rnd() % 70);
+      const h = 1 + (rnd() % 50);
+      // Runs of alpha 0, 255 and partial values, like the skylines and towers.
+      const px = new Uint32Array(w * h);
+      let a = 0;
+      for (let i = 0; i < px.length; i++) {
+        if (rnd() % 9 === 0) a = [0, 255, 1 + (rnd() % 254)][rnd() % 3];
+        const aa = a > 0 && a < 255 ? 1 + (rnd() % 254) : a;
+        px[i] = ((aa << 24) | (rnd() & 0xffffff)) >>> 0;
+      }
+      const src = new Surface(w, h, 'alpha', px);
+      const base = new Uint32Array(80 * 60).map(() => rnd() & 0xffffff);
+      for (const pos of [[0, 0], [-5, 3], [40, 30], [75, -10], [-70, -49], [79, 59]] as [number, number][]) {
+        const first = new Surface(80, 60, 'opaque', base.slice());
+        const second = new Surface(80, 60, 'opaque', base.slice());
+        const plain = new Surface(w, h, 'alpha', px.slice()); // no caches: its first blit is the per-pixel loop
+        first.blit(plain, pos);
+        second.blit(src, pos); // seen once ...
+        second.px.set(base);
+        second.blit(src, pos); // ... now from the run cache
+        expect(src.alphaRuns(), 'runs built').not.toBeNull();
+        expect(second.px).toEqual(first.px);
+        const copy = src.freshCopy(); // shares the runs
+        const third = new Surface(80, 60, 'opaque', base.slice());
+        third.blit(copy, pos);
+        expect(third.px).toEqual(first.px);
+      }
+    }
+  });
+
   it('set_alpha clamps and truncates; None clears SRCALPHA', () => {
     const s = new Surface(4, 4, 'opaque');
     for (const [r, alpha, flags] of sa.clamp as [string, number | null, number][]) {

@@ -38,6 +38,12 @@ export class Surface {
   private ver = 0;
   private opaqueVer = -1;
   private opaqueRows: Uint32Array | null = null;
+  private solidVer = -1;
+  private solidPx: number | null = null;
+  /** alphaRuns() cache: built on the second blit of the same version (one-use surfaces never pay for it). */
+  private runsVer = -1;
+  private runsSeen = -1;
+  private runs: AlphaRuns | null = null;
 
   constructor(w: number, h: number, kind: SurfaceKind = 'opaque', px?: Uint32Array, colorkey: number | null = null) {
     this.w = w;
@@ -47,6 +53,25 @@ export class Surface {
     if (this.px.length !== w * h) throw new Error('Surface: pixel buffer size mismatch');
     if ((kind === 'key') !== (colorkey !== null)) throw new Error('Surface: a key surface needs a colorkey');
     this.colorkey = colorkey;
+  }
+
+  /**
+   * A copy as a fresh load gives it (image.load().convert_alpha(), the
+   * load_image cache): same pixels, kind and colorkey, no surface alpha.
+   * Performance (PLAN.md rule 9): while this surface is unmodified, the copy
+   * shares its opaqueMasked() result (never written), so it is not computed again.
+   */
+  freshCopy(): Surface {
+    const c = new Surface(this.w, this.h, this.kind, this.px.slice(), this.colorkey);
+    if (this.opaqueVer === this.ver) {
+      c.opaqueVer = c.ver;
+      c.opaqueRows = this.opaqueRows;
+    }
+    if (this.runsVer === this.ver) {
+      c.runsVer = c.ver;
+      c.runs = this.runs;
+    }
+    return c;
   }
 
   get_width(): number { return this.w; }
@@ -108,6 +133,9 @@ export class Surface {
     this.ver++;
     if (!rect) {
       this.px.fill(v);
+      // A whole-surface fill is solid: no scan needed (solidPixel cache, same result).
+      this.solidVer = this.ver;
+      this.solidPx = this.px.length > 0 ? v : null;
       return;
     }
     // SDL_FillRect clips the rect to the surface.
@@ -185,6 +213,157 @@ export class Surface {
     }
     return this.opaqueRows;
   }
+
+  /**
+   * For an 'alpha' surface: per row, the runs of opaque (alpha 255) and partial
+   * pixels; alpha 0 pixels (skipped by the blit) are not listed. Null until the
+   * second blit of the same version. Cached per version.
+   */
+  alphaRuns(): AlphaRuns | null {
+    if (this.runsVer === this.ver) return this.runs;
+    if (this.runsSeen !== this.ver) {
+      this.runsSeen = this.ver;
+      return null;
+    }
+    this.runsVer = this.ver;
+    const p = this.px;
+    const w = this.w;
+    const rowStart = new Int32Array(this.h + 1);
+    let list = new Int32Array(64);
+    let n = 0;
+    for (let y = 0; y < this.h; y++) {
+      rowStart[y] = n;
+      let x = 0;
+      const o = y * w;
+      while (x < w) {
+        const a = p[o + x] >>> 24;
+        const k = a === 255 ? RUN_OPAQUE : a === 0 ? 0 : RUN_BLEND;
+        let e = x + 1;
+        if (k === RUN_OPAQUE) while (e < w && p[o + e] >>> 24 === 255) e++;
+        else if (k === 0) while (e < w && p[o + e] >>> 24 === 0) e++;
+        else while (e < w && p[o + e] >>> 24 !== 255 && p[o + e] >>> 24 !== 0) e++;
+        if (k !== 0) {
+          if (n + 3 > list.length) {
+            const g = new Int32Array(list.length * 2);
+            g.set(list);
+            list = g;
+          }
+          list[n] = x;
+          list[n + 1] = e;
+          list[n + 2] = k;
+          n += 3;
+        }
+        x = e;
+      }
+    }
+    rowStart[this.h] = n;
+    this.runs = { rowStart, list: list.slice(0, n) };
+    return this.runs;
+  }
+
+  /**
+   * Build the blit caches now (opaqueMasked, else the alpha runs), so that the
+   * first blits of this surface and of its fresh copies do not (preload only).
+   */
+  prepareBlit(): void {
+    if (this.opaqueMasked() === null && this.kind === 'alpha') {
+      this.runsSeen = this.ver;
+      this.alphaRuns();
+    }
+  }
+
+  /** The one pixel value of a surface whose pixels are all equal (e.g. a filled flash), else null. Cached per version. */
+  solidPixel(): number | null {
+    if (this.solidVer !== this.ver) {
+      this.solidVer = this.ver;
+      const p = this.px;
+      const v = p.length > 0 ? p[0] : 0;
+      let all = p.length > 0;
+      for (let i = 1; all && i < p.length; i++) if (p[i] !== v) all = false;
+      this.solidPx = all ? v : null;
+    }
+    return this.solidPx;
+  }
+}
+
+const RUN_OPAQUE = 1;
+const RUN_BLEND = 2;
+
+/** Per-row pixel runs of an 'alpha' surface: list holds [x0, x1, kind] triples; row y uses list[rowStart[y] .. rowStart[y+1]). */
+export interface AlphaRuns {
+  readonly rowStart: Int32Array;
+  readonly list: Int32Array;
+}
+
+/**
+ * Surface-alpha blend of one XRGB pixel: d + ((s-d)*a >> 8) per channel, the
+ * destination's top byte kept (the generic loop of blitSdl). The fast paths
+ * below compute the same values (PLAN.md rule 9).
+ */
+function blitSurfaceAlpha(s: Uint32Array, d: Uint32Array, sw: number, dw: number, sx: number, sy: number, dx: number, dy: number, w: number, h: number, a: number, solid: number | null): void {
+  if (solid !== null && a === 128) {
+    // floor((s+d)/2) per channel with the source halves as constants (see the a === 128 path below).
+    const sHalf = (solid & 0xfefefe) >>> 1;
+    const sLow = solid & 0x010101;
+    for (let row = 0; row < h; row++) {
+      let di = (dy + row) * dw + dx;
+      for (const end = di + w; di < end; di++) {
+        const dp = d[di];
+        d[di] = ((dp & 0xff000000) | (((dp & 0xfefefe) >>> 1) + sHalf + (dp & sLow))) >>> 0;
+      }
+    }
+    return;
+  }
+  if (solid !== null) {
+    // One source colour: per-channel tables over the 256 destination values.
+    const tr = new Uint32Array(256);
+    const tg = new Uint32Array(256);
+    const tb = new Uint32Array(256);
+    const sr = (solid >>> 16) & 255;
+    const sg = (solid >>> 8) & 255;
+    const sb = solid & 255;
+    for (let v = 0; v < 256; v++) {
+      tr[v] = (v + (((sr - v) * a) >> 8)) << 16;
+      tg[v] = (v + (((sg - v) * a) >> 8)) << 8;
+      tb[v] = v + (((sb - v) * a) >> 8);
+    }
+    for (let row = 0; row < h; row++) {
+      let di = (dy + row) * dw + dx;
+      for (const end = di + w; di < end; di++) {
+        const dp = d[di];
+        d[di] = ((dp & 0xff000000) | tr[(dp >>> 16) & 255] | tg[(dp >>> 8) & 255] | tb[dp & 255]) >>> 0;
+      }
+    }
+    return;
+  }
+  if (a === 128) {
+    // d + ((s-d)*128 >> 8) = floor((s+d)/2) per channel, computed on all three at once.
+    for (let row = 0; row < h; row++) {
+      let si = (sy + row) * sw + sx;
+      let di = (dy + row) * dw + dx;
+      for (const end = si + w; si < end; si++, di++) {
+        const sp = s[si];
+        const dp = d[di];
+        d[di] = ((dp & 0xff000000) | (((sp & 0xfefefe) >>> 1) + ((dp & 0xfefefe) >>> 1) + (sp & dp & 0x010101))) >>> 0;
+      }
+    }
+    return;
+  }
+  for (let row = 0; row < h; row++) {
+    let si = (sy + row) * sw + sx;
+    let di = (dy + row) * dw + dx;
+    for (const end = si + w; si < end; si++, di++) {
+      const sp = s[si];
+      const dp = d[di];
+      const dr = (dp >>> 16) & 255;
+      const dg = (dp >>> 8) & 255;
+      const db = dp & 255;
+      const r = dr + (((((sp >>> 16) & 255) - dr) * a) >> 8);
+      const g = dg + (((((sp >>> 8) & 255) - dg) * a) >> 8);
+      const b = db + ((((sp & 255) - db) * a) >> 8);
+      d[di] = ((dp & 0xff000000) | (r << 16) | (g << 8) | b) >>> 0;
+    }
+  }
 }
 
 /** SDL_BlitSurface onto a destination without an alpha mask (XRGB). */
@@ -199,21 +378,8 @@ function blitSdl(src: Surface, dst: Surface, sx: number, sy: number, dx: number,
     // SDL_CalculateBlit (SDL_blit.c:297): alpha 255 without Amask is a plain copy.
     const a = src.surfaceAlpha;
     if (a === 0) return;
-    for (let row = 0; row < h; row++) {
-      let si = (sy + row) * sw + sx;
-      let di = (dy + row) * dw + dx;
-      for (const end = si + w; si < end; si++, di++) {
-        const sp = s[si];
-        const dp = d[di];
-        const dr = (dp >>> 16) & 255;
-        const dg = (dp >>> 8) & 255;
-        const db = dp & 255;
-        const r = dr + (((((sp >>> 16) & 255) - dr) * a) >> 8);
-        const g = dg + (((((sp >>> 8) & 255) - dg) * a) >> 8);
-        const b = db + ((((sp & 255) - db) * a) >> 8);
-        d[di] = ((dp & 0xff000000) | (r << 16) | (g << 8) | b) >>> 0;
-      }
-    }
+    // A solid source is checked over the whole surface (cached), so a clipped blit uses the tables too.
+    blitSurfaceAlpha(s, d, sw, dw, sx, sy, dx, dy, w, h, a, src.solidPixel());
     return;
   }
   if (src.kind === 'key' && src.surfaceAlpha !== null) throw new Error('colorkey + surface alpha is not modelled');
@@ -234,6 +400,42 @@ function blitSdl(src: Surface, dst: Surface, sx: number, sy: number, dx: number,
       for (const end = si + w; si < end; si++, di++) {
         const sp = s[si];
         if (sp >>> 24 !== 0) d[di] = sp & 0x00ffffff; // colorkey skip
+      }
+    }
+    return;
+  }
+  const runs = src.alphaRuns();
+  if (runs) {
+    // The same per-pixel rule as the loop below, run by run (performance; same output).
+    const { rowStart, list } = runs;
+    const xEnd = sx + w;
+    for (let row = 0; row < h; row++) {
+      const y = sy + row;
+      const so = y * sw;
+      const doff = (dy + row) * dw + dx - sx;
+      for (let k = rowStart[y], kEnd = rowStart[y + 1]; k < kEnd; k += 3) {
+        const x0 = list[k] > sx ? list[k] : sx;
+        const x1 = list[k + 1] < xEnd ? list[k + 1] : xEnd;
+        if (x0 >= x1) continue;
+        let si = so + x0;
+        let di = doff + x0;
+        const end = so + x1;
+        if (list[k + 2] === RUN_OPAQUE) {
+          for (; si < end; si++, di++) d[di] = s[si] & 0x00ffffff;
+        } else {
+          for (; si < end; si++, di++) {
+            const sp = s[si];
+            const a = sp >>> 24;
+            const dp = d[di];
+            const dr = (dp >>> 16) & 255;
+            const dg = (dp >>> 8) & 255;
+            const db = dp & 255;
+            const r = dr + (((((sp >>> 16) & 255) - dr) * a) >> 8);
+            const g = dg + (((((sp >>> 8) & 255) - dg) * a) >> 8);
+            const b = db + ((((sp & 255) - db) * a) >> 8);
+            d[di] = ((dp & 0xff000000) | (r << 16) | (g << 8) | b) >>> 0;
+          }
+        }
       }
     }
     return;
@@ -325,20 +527,25 @@ export function scale(src: Surface, size: readonly [number, number]): Surface {
     const dstheight2 = dh << 1;
     const srcwidth2 = src.w << 1;
     const srcheight2 = src.h << 1;
-    let hErr = srcheight2 - dstheight2;
-    let srcrow = 0;
-    let o = 0;
-    for (let looph = 0; looph < dh; ++looph) {
-      let sp = srcrow;
+    // The column walk is the same for every row: computed once (performance; same output).
+    const cols = new Int32Array(dw);
+    {
+      let sp = 0;
       let wErr = srcwidth2 - dstwidth2;
       for (let loopw = 0; loopw < dw; ++loopw) {
-        out[o++] = s[sp];
+        cols[loopw] = sp;
         while (wErr >= 0) {
           ++sp;
           wErr -= dstwidth2;
         }
         wErr += srcwidth2;
       }
+    }
+    let hErr = srcheight2 - dstheight2;
+    let srcrow = 0;
+    let o = 0;
+    for (let looph = 0; looph < dh; ++looph) {
+      for (let loopw = 0; loopw < dw; ++loopw) out[o++] = s[srcrow + cols[loopw]];
       while (hErr >= 0) {
         srcrow += src.w;
         hErr -= dstheight2;
@@ -439,6 +646,19 @@ export function rotate(src: Surface, angleIn: number): Surface {
   for (let yy = 0; yy < dh; yy++) {
     let dx = (ax + Math.imul(isin, ccy - yy) + xd) | 0;
     let dy = (ay - Math.imul(icos, ccy - yy) + yd) | 0;
+    // Performance (same output): dx and dy move linearly with xx, so the pixels
+    // inside the source form one interval [lo, hi) of the row. Used only when the
+    // row's sums cannot wrap in 32 bits (then `| 0` changes nothing).
+    if (Math.abs(dx) + Math.abs(icos) * dw < 0x7fffffff && Math.abs(dy) + Math.abs(isin) * dw < 0x7fffffff) {
+      const [lo, hi] = insideSpan(dx, dy, icos, isin, xmaxval, ymaxval, dw);
+      out.fill(bgcolor, o, o + lo);
+      dx += icos * lo;
+      dy += isin * lo;
+      for (let xx = lo; xx < hi; xx++, dx += icos, dy += isin) out[o + xx] = s[(dy >> 16) * src.w + (dx >> 16)];
+      out.fill(bgcolor, o + hi, o + dw);
+      o += dw;
+      continue;
+    }
     for (let xx = 0; xx < dw; xx++) {
       if (dx < 0 || dy < 0 || dx > xmaxval || dy > ymaxval) out[o++] = bgcolor;
       else out[o++] = s[(dy >> 16) * src.w + (dx >> 16)];
@@ -447,6 +667,38 @@ export function rotate(src: Surface, angleIn: number): Surface {
     }
   }
   return newsurfFromsurf(src, dw, dh, out);
+}
+
+/**
+ * The interval [lo, hi) of xx in [0, n) with 0 <= x0 + cx*xx <= xmax and
+ * 0 <= y0 + cy*xx <= ymax (exact integers; empty → lo === hi).
+ */
+function insideSpan(x0: number, y0: number, cx: number, cy: number, xmax: number, ymax: number, n: number): [number, number] {
+  let lo = 0;
+  let hi = n;
+  for (const [v0, c, m] of [[x0, cx, xmax], [y0, cy, ymax]]) {
+    if (c === 0) {
+      if (v0 < 0 || v0 > m) return [0, 0];
+    } else if (c > 0) {
+      lo = Math.max(lo, Math.ceil(-v0 / c));
+      hi = Math.min(hi, Math.floor((m - v0) / c) + 1);
+    } else {
+      lo = Math.max(lo, Math.ceil((m - v0) / c));
+      hi = Math.min(hi, Math.floor(-v0 / c) + 1);
+    }
+  }
+  if (hi <= lo) return [0, 0];
+  // Exact checks at both ends (the divisions above are of integers below 2^31).
+  const inside = (xx: number): boolean => {
+    const x = x0 + cx * xx;
+    const y = y0 + cy * xx;
+    return x >= 0 && y >= 0 && x <= xmax && y <= ymax;
+  };
+  while (lo < hi && !inside(lo)) lo++;
+  while (lo > 0 && inside(lo - 1)) lo--;
+  while (hi > lo && !inside(hi - 1)) hi--;
+  while (hi < n && inside(hi)) hi++;
+  return [lo, hi];
 }
 
 /** transform.flip(img, xbool, ybool). */

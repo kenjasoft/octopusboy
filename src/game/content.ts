@@ -2,7 +2,7 @@
 import { PygameError } from '../engine/pg.ts';
 import type { Sound } from '../engine/mixer.ts';
 import { SystemExit } from '../engine/scheduler.ts';
-import { Surface } from '../engine/surface.ts';
+import type { Surface } from '../engine/surface.ts';
 import type { Runtime } from './runtime.ts';
 
 export function content_module(rt: Runtime) {
@@ -22,10 +22,11 @@ export function content_module(rt: Runtime) {
   function load_image(filename: string): Surface {
     filename = filepath(filename);
     // Allowed performance cache (PLAN.md Phase 3): the scaled result is computed once
-    // per launch and every call gets its own copy, exactly like a fresh load (the
-    // game draws onto some of them: Pole.images[1], cutscene images).
+    // (per launch, or per page in the browser) and every call gets its own copy,
+    // exactly like a fresh load (the game draws onto some of them: Pole.images[1],
+    // cutscene images).
     const cached = rt.imageCache.get(filename);
-    if (cached) return new Surface(cached.w, cached.h, cached.kind, cached.px.slice(), cached.colorkey);
+    if (cached) return cached.freshCopy();
     let image: Surface;
     try {
       image = pygame.image.load(filename).convert_alpha(); // content.py:15
@@ -34,7 +35,7 @@ export function content_module(rt: Runtime) {
       if (e instanceof PygameError) throw new SystemExit('load for ' + filename + ' has failed'); // content.py:17-18
       throw e;
     }
-    rt.imageCache.set(filename, new Surface(image.w, image.h, image.kind, image.px.slice(), image.colorkey));
+    rt.imageCache.set(filename, image.freshCopy());
     return image;
   }
 
