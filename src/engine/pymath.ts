@@ -103,16 +103,6 @@ export function pyFormat(fmt: string, ...args: (number | string)[]): string {
   return out;
 }
 
-/** Python 2.7 `repr(float)` for the values the logs use (shortest round-trip, like JS). */
-export function pyFloatRepr(x: number): string {
-  if (!Number.isFinite(x)) throw new Error('pyFloatRepr: non-finite values are not modelled');
-  const a = Math.abs(x);
-  if (a !== 0 && (a >= 1e16 || a < 1e-4)) throw new Error('pyFloatRepr: exponent form is not modelled');
-  const s = String(x);
-  if (Object.is(x, -0)) return '-0.0';
-  return Number.isInteger(x) ? `${s}.0` : s;
-}
-
 /** Python ValueError. */
 export class PyValueError extends Error {
   constructor(msg: string) {

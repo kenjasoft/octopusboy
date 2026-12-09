@@ -1,8 +1,9 @@
 // pygame.font.Font (pygame 1.9.1 font.c:265-370 + SDL_ttf 2.0.9), no FreeType at runtime.
-//   - Static strings: the oracle-baked whole-string atlas (tools/oracle/bake_text.py,
-//     tools/oracle/pack_atlas.py).
+//   - Static strings: the whole-string atlas baked from the original game's runtime
+//     during the port (public/content/text/atlas.*). Any other string uses the glyph
+//     composition below (printable ASCII at sizes 6, 7, 8, 10, 12, 14, 16, 20, 24, 32, 36, 78).
 //   - Other strings (numbers): composed from the oracle's per-glyph coverage with a
-//     port of the SDL_ttf 2.0.9 render loops (PLAN.md Appendix B; FINDINGS.md "Text"):
+//     port of the SDL_ttf 2.0.9 render loops:
 //     TTF_SizeUNICODE width, font height, no kerning (the font has no `kern` table),
 //     first-glyph negative-minx compensation, row clipping, no column clipping
 //     (a long row wraps into the next one, stopped only at the buffer end),
@@ -224,7 +225,7 @@ export class TextAtlas {
     return c;
   }
 
-  /** The composition only (no atlas lookup); tests compare it with the oracle. */
+  /** The composition only (no atlas lookup). */
   compose(size: number, text: string, aa: number, fg: Color, bg: Color | null): Surface {
     if (!this.glyphs) throw new Error(`TextAtlas: no baked text for ${JSON.stringify({ size, text, aa, fg, bg })}`);
     if (!aa) throw new Error('TextAtlas: Solid (antialias 0) rendering is not used by the game');

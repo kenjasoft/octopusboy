@@ -1,7 +1,7 @@
 // One launch of the game. Every Python module is a factory that runs once per
 // Runtime, so module globals (globals.exp, globals.camerax, sprites.frame,
 // titlescreen.game) and class attributes (Player.right_images, X.groups,
-// Enemy.player, Pole.images, ...) reset on relaunch (PLAN.md Phase 3).
+// Enemy.player, Pole.images, ...) reset on relaunch.
 // The save file (content/sav.sav) is the caller's SaveStore: it survives a relaunch.
 // No DOM access here.
 import { NullMixer, type MixerBackend } from '../engine/mixer.ts';
@@ -25,10 +25,8 @@ export interface RuntimeOptions {
   seed: number | bigint;
   /** content/sav.sav. Default: a new empty store (no file). */
   save?: SaveStore;
-  /** DEV CHEAT (`?invincible` in `npm run dev` only): infinite hearts, a hit does not take one. */
-  invincible?: boolean;
   /**
-   * The content.load_image cache (performance only, PLAN.md Phase 3): pass one map
+   * The content.load_image cache (performance only): pass one map
    * to share it across launches (the browser fills it before the gate with
    * warmImageCache). Default: a new map for this launch.
    */
@@ -54,8 +52,6 @@ export class Runtime {
   readonly random: PyRandom;
   /** Performance cache for content.load_image (scaled results; callers get copies). */
   readonly imageCache: Map<string, Surface>;
-  /** DEV CHEAT, see RuntimeOptions.invincible. Always false in tests and in the production build. */
-  readonly invincible: boolean;
   /**
    * Set by the browser when the page loses focus or is hidden. A running level
    * pauses at its next possible frame (Game.main_loop); the title and the
@@ -79,7 +75,6 @@ export class Runtime {
   constructor(assets: AssetSource, backend: MixerBackend, opts: RuntimeOptions) {
     this.pg = new PG(assets, backend, opts.save ?? new MemoryStore());
     this.random = new PyRandom(opts.seed);
-    this.invincible = opts.invincible ?? false;
     this.imageCache = opts.imageCache ?? new Map();
     this.content = content_module(this);
     this.globals = globals_module();

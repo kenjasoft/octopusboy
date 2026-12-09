@@ -1,4 +1,4 @@
-// Preloads every asset before the gate opens (PLAN.md Phase 5: no load hitches).
+// Preloads every asset before the gate opens.
 import { decode } from 'fast-png';
 import { GlyphSet, TextAtlas, type AtlasJson, type GlyphsJson } from '../engine/font.ts';
 import { loadConvertAlpha } from '../engine/image.ts';

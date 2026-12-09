@@ -21,7 +21,7 @@ export function content_module(rt: Runtime) {
   // content.py:12
   function load_image(filename: string): Surface {
     filename = filepath(filename);
-    // Allowed performance cache (PLAN.md Phase 3): the scaled result is computed once
+    // Allowed performance cache: the scaled result is computed once
     // (per launch, or per page in the browser) and every call gets its own copy,
     // exactly like a fresh load (the game draws onto some of them: Pole.images[1],
     // cutscene images).

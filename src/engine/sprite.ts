@@ -56,7 +56,7 @@ export class Sprite {
  * remove). A sprite is added only when it is not yet a member, so the list is
  * always the members in insertion order: exactly the key order of an
  * insertion-ordered Map. The port keeps only the Map, so a removal is O(1)
- * instead of O(n) (Phase 5 performance: clear_sprites on a 700-tile level).
+ * instead of O(n) (performance: clear_sprites on a 700-tile level).
  */
 export class OrderedUpdates implements Iterable<Sprite> {
   private readonly spritedict = new Map<Sprite, 0>();

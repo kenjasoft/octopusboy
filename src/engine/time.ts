@@ -1,4 +1,4 @@
-// Virtual time (FINDINGS.md "Timing"). Blocking calls are generators that
+// Virtual time. Blocking calls are generators that
 // yield a Sleep request; the scheduler sets `clock.now = until` and resumes.
 
 export interface Sleep {
@@ -29,7 +29,7 @@ export class Clock {
     this.last_tick = vc.now;
   }
 
-  /** tick(framerate): endtime = (int)((1.0f/fps)*1000.0f) = 18 for 55 (FINDINGS.md "Timing"). */
+  /** tick(framerate): endtime = (int)((1.0f/fps)*1000.0f) = 18 for 55. */
   *tick(framerate = 0): Blocking<number> {
     if (framerate) {
       const endtime = Math.trunc(Math.fround(Math.fround(1 / framerate) * 1000));

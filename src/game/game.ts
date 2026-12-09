@@ -1,5 +1,5 @@
-// game.py (exe version: .claude/exe-src/gamelib/game.py; "(exe)" marks the 3 exe hunks).
-// Line references are those of .claude/exe-src/gamelib/game.py.
+// game.py. Ported from the version inside the shipped exe; "(exe)" marks its 3
+// differences from the published source. Line references are to that Python file.
 import { KEYDOWN, KEYUP, K_ESCAPE, K_RETURN, K_x, K_z, QUIT } from '../engine/events.ts';
 import type { Font } from '../engine/font.ts';
 import type { Sound } from '../engine/mixer.ts';

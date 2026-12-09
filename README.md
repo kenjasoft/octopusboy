@@ -1,11 +1,11 @@
-# OctopusBoy — browser port
+# OctopusBoy — browser version
 
-This project is a browser port of **OctopusBoy** (2015-10-28, by kenjasoft).
+This project is a browser version of **OctopusBoy** (2015-10-28, by kenjasoft).
 The original is a pygame game for Windows: "an action platform game about a boy octopus on a quest to save his baby brother."
 
-The port uses Vite, TypeScript, and an HTML5 canvas.
-It shows the same pixels, plays the same sounds, and uses the same timing and input as the original Windows exe.
-Golden tests check every frame and every sound against the original game, which runs under Wine.
+The game uses Vite, TypeScript, and an HTML5 canvas.
+It started as a pixel-exact port of the original Windows exe (commit `45423d3`).
+This version adds balance changes and bug fixes (see "Changes from the original").
 
 ## Play
 
@@ -18,8 +18,6 @@ The game keeps the save (`sav.sav`) in the browser's `localStorage`, under the k
 
 ## Controls
 
-These are the controls from the original `README.txt`:
-
 | Action | Keys |
 |---|---|
 | Move | arrow keys |
@@ -31,61 +29,32 @@ These are the controls from the original `README.txt`:
 The game reads physical key positions, as the original does. On a non-US keyboard, use the keys at the US positions of z and x.
 A held key does not repeat.
 
+## Changes from the original
+
+- Shooty enemies fire less often, and their shots are slower.
+- Birdies fly slower.
+- The final boss needs 4 hits instead of 6.
+- A hit drops the ink level by one (with 0 XP in that level). In the original, a hit reset all XP.
+- The game pauses when the page loses focus or is hidden. Press Enter to continue.
+- Bug fixes: a dying boss does no damage; the green flash on the boss shows only for hits that count; fast menu keys do not crash the game; "continue" after a game over does not keep the old game in memory; one bad sound file does not mute all sound; a sushi hit with ink at the top ink level plays its sound; Space does not mean "no" on the CONTINUE? screen; hiding behind a lamp, hydrant or pole does not carry into the next level.
+
 ## Build
 
 - `npm run build` — type-check and build a static site into `dist/`.
 - `npm run preview` — serve `dist/` on a local server.
-
-The build uses relative paths. You can copy `dist/` to any static host, in any folder.
-The build has no dev options and no test hooks.
-
-## Dev options
-
-These URL options work only with `npm run dev`:
-
-| Option | Effect |
-|---|---|
-| `?lvl=N` | Write the save for level N. Then choose "continue". |
-| `?seed=N` | Use a fixed random seed. |
-| `?save=TEXT` | Write TEXT as the save file text. |
-| `?record=1` | On quit, download the session as a scenario file (`ob-replay-*.json`: seed, save at launch, keys). |
-| `?perf=1` | Show the frame time in a small overlay. |
-| `?invincible` | Dev cheat: hits do not remove hearts. A session with this option is never recorded. |
-
-## Tests
-
-- `npm test` (`npx vitest run`) — unit tests on the oracle fixtures, then a headless replay of every scenario against the oracle goldens in `tests/fixtures/golden/`.
-- `npx vitest run tests/golden` — only the golden replays.
-- `npm run e2e` (`npx playwright test`) — browser tests in the installed Chrome. They check every frame of every scenario on the canvas, the page, the click gate, quit, the save, the record round trip, and the frame-time budget.
-- `npx playwright test --project live --no-deps` — run only the live browser tests.
 - `npm run typecheck` — run `tsc` with no output.
 
-## Oracle tools
-
-The oracle runs the original game code under Wine with Python 2.7 and pygame 1.9.1.
-It records the reference frames and sounds.
-It needs the original game in `reference/OctopusBoy/` and a Wine prefix in `~/.octopusboy-oracle/`.
-
-- `tools/oracle/setup_oracle.sh` — set up the Wine oracle.
-- `tools/oracle/golden.sh [-j N] [name ...]` — record goldens for scenarios in `tests/fixtures/replays/`.
-- `tools/oracle/run.sh harness.py --out DIR --scenario FILE [--grab every:1]` — run the original game with a scenario file and record each frame hash. With `--grab`, it also compares the real game window with the display surface.
-- `tools/oracle/visual_exe.sh OUT [tour|startup]` — run the real exe and capture only its window.
-- `tools/golden/` — the scenario tools: recorder, level-clear search, and scenario generators.
-
-To check a recorded session, copy the `ob-replay-*.json` file to `tests/fixtures/replays/<name>.json`.
-Then run `tools/oracle/golden.sh <name>` and `npx vitest run tests/golden`.
+The build uses relative paths. You can copy `dist/` to any static host, in any folder.
 
 ## Layout
 
-- `src/engine/` — a pygame 1.9.1 and SDL 1.2 model with no DOM. It runs in Node and in the browser.
-- `src/game/` — the game code, ported line by line from the original Python modules.
-- `src/web/` — the browser runtime: frame loop, input, audio, save, recorder, and canvas output.
-- `public/content/` — the original images and sounds, and the text atlas from the oracle.
-- `tests/` — unit tests, golden replays, and Playwright tests.
-- `tools/` — the oracle harness and the scenario tools.
+- `src/engine/` — a pygame 1.9.1 and SDL 1.2 model with no DOM.
+- `src/game/` — the game code, in the shape of the original Python modules.
+- `src/web/` — the browser runtime: input, audio, save, timeline, and canvas output.
+- `public/content/` — the original images, sounds and level maps, and the baked text.
 
 ## Credits
 
 The game, its art, its music, and its sounds are by kenjasoft (copyright 2015, all rights reserved).
 The original is freeware.
-The game text uses the font "Press Start K" by codeman38. The port bakes the text from the oracle; it does not ship the font file.
+The game text uses the font "Press Start K" by codeman38. The text is baked into images; the font file is not shipped.

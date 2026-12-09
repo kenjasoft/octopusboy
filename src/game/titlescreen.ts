@@ -207,7 +207,7 @@ export function titlescreen_module(rt: Runtime) {
         if (this.subX2 < 199.65) this.subX2 += 1.35;
         if (this.menuY !== 400) this.menuY -= .5;
         else if (this.keyblock === false) {
-          pygame.event.set_allowed([QUIT, KEYDOWN, KEYUP]); // pumps and drains (FINDINGS.md "Input")
+          pygame.event.set_allowed([QUIT, KEYDOWN, KEYUP]); // pumps and drains
           this.keyblock = true;
         }
 

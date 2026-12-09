@@ -1,4 +1,4 @@
-// Web Audio backend for the engine mixer (FINDINGS.md "Audio"):
+// Web Audio backend for the engine mixer:
 //   Sounds: 8 channels (SDL_mixer 1.2.8); a play takes the first free channel and is
 //   dropped when all are busy; a paused channel stays busy (engine ChannelModel).
 //   Music: one looping (or N-times) source; pause/unpause resume at the same offset.

@@ -1,5 +1,4 @@
-// SDL 1.2.13 + pygame 1.9.1 event model (FINDINGS.md "Input"). This is the same
-// model as tools/oracle/harness.py; both must change together.
+// SDL 1.2.13 + pygame 1.9.1 event model.
 //   - Raw OS events with t <= now are processed only at a pump.
 //   - A key event updates the key state; it is dropped if it does not change
 //     the state (SDL_keyboard.c:500), except SDLK_UNKNOWN (0), which has no
@@ -10,7 +9,6 @@
 //     set_allowed([a, b]): per type in order: enable, pump, empty (SDL_events.c:436-475).
 import type { Blocking, VirtualClock } from './time.ts';
 
-export const ACTIVEEVENT = 1;
 export const KEYDOWN = 2;
 export const KEYUP = 3;
 export const QUIT = 12;
@@ -18,24 +16,16 @@ export const SYSWMEVENT = 13;
 const NUMEVENTS = 32;
 const SDLK_LAST = 323;
 const MAXEVENTS = 128; // ring buffer; holds MAXEVENTS-1
-
 // pygame.locals key constants (SDL 1.2 SDLKey values).
 export const K_RETURN = 13;
 export const K_ESCAPE = 27;
 export const K_SPACE = 32;
-export const K_p = 112;
 export const K_x = 120;
 export const K_z = 122;
-export const K_KP_ENTER = 271;
 export const K_UP = 273;
 export const K_DOWN = 274;
 export const K_RIGHT = 275;
 export const K_LEFT = 276;
-
-export const KEY_NAMES: Record<string, number> = {
-  return: K_RETURN, escape: K_ESCAPE, space: K_SPACE, p: K_p, x: K_x, z: K_z,
-  kp_enter: K_KP_ENTER, up: K_UP, down: K_DOWN, right: K_RIGHT, left: K_LEFT,
-};
 
 export interface PgEvent {
   readonly type: number;
@@ -46,21 +36,6 @@ export interface RawEvent {
   readonly t: number;
   readonly type: 'down' | 'up' | 'quit';
   readonly key: number;
-}
-
-/** Replay file entry: key is a pygame K_ suffix ("z", "return", "up", ...) or an SDLKey number. */
-export interface ReplayEvent {
-  t: number;
-  type: 'down' | 'up' | 'quit';
-  key?: string | number;
-}
-
-export function keyFromName(k: string | number | undefined): number {
-  if (typeof k === 'number') return k;
-  if (k === undefined) return 0;
-  const v = KEY_NAMES[k.toLowerCase()];
-  if (v === undefined) throw new Error(`unknown key name ${k}`);
-  return v;
 }
 
 export class EventSystem {
@@ -81,24 +56,6 @@ export class EventSystem {
   postRaw(e: RawEvent): void {
     const last = this.raw.length ? this.raw[this.raw.length - 1].t : -Infinity;
     this.raw.push(e.t < last ? { ...e, t: last } : e);
-  }
-
-  /** Load a whole replay (stable sort by t, like the harness). */
-  loadReplay(events: readonly ReplayEvent[]): void {
-    const sorted = events.map((e, i) => ({ e, i })).sort((a, b) => a.e.t - b.e.t || a.i - b.i);
-    for (const { e } of sorted) this.postRaw({ t: Math.trunc(e.t), type: e.type, key: keyFromName(e.key) });
-  }
-
-  /** The time of the next unprocessed raw event, or Infinity. */
-  nextRawTime(): number {
-    return this.rawPos < this.raw.length ? this.raw[this.rawPos].t : Infinity;
-  }
-
-  /** Keys that are currently down (for synthesizing focus-loss KEYUPs). */
-  heldKeys(): number[] {
-    const out: number[] = [];
-    this.keystate.forEach((v, k) => { if (v) out.push(k); });
-    return out;
   }
 
   private enqueue(ev: PgEvent): void {

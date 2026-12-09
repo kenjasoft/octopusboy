@@ -1,7 +1,0 @@
-0 play city1.ogg 0.3984375
-4806 play menuselect.wav 0.3984375
-4914 play menuselect.wav 0.3984375
-5004 play menuselect.wav 0.3984375
-5112 play menuselect.wav 0.3984375
-5310 play menuselect.wav 0.3984375
-5310 play menustart.wav 0.3984375

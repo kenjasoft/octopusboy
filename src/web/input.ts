@@ -1,5 +1,5 @@
 // KeyboardEvent.code → SDL 1.2 SDLKey. windib maps by scancode through the US
-// layout, so letters are physical positions (FINDINGS.md "Input"). VK_keymap
+// layout, so letters are physical positions. VK_keymap
 // (windib/SDL_dibevents.c:310-432): the Windows keys are LSUPER/RSUPER, the
 // ISO key beside left Shift (VK_OEM_102) is LESS, and every other key is
 // SDLK_UNKNOWN (0), which SDL still posts as a key event.

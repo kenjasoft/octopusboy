@@ -1,1 +1,0 @@
-{"alphas_tested":256,"dst_masks":[16711680,65280,255,0],"formula":"a==0: d; a==255: s; else d + ((s-d)*a >> 8)","formula_verified":true,"mismatching_alphas":[],"pixels_per_alpha":65536,"src_masks":[16711680,65280,255,4278190080]}

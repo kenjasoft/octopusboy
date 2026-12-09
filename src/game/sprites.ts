@@ -256,7 +256,7 @@ export function sprites_module(rt: Runtime) {
         this.hit_timer = 50;
         this.redflash_timer = 9;
         drop_ink_level();
-        if (!rt.invincible) this.hp -= 1; // DEV CHEAT: infinite hearts
+        this.hp -= 1;
         if (this.hp <= 0) {
           this.kill();
           return;
@@ -280,7 +280,7 @@ export function sprites_module(rt: Runtime) {
         this.hit_timer = 50;
         this.redflash_timer = 9;
         drop_ink_level();
-        if (!rt.invincible) this.hp -= 1; // DEV CHEAT: infinite hearts
+        this.hp -= 1;
         if (this.hp <= 0) {
           this.kill();
           return;

@@ -1,4 +1,4 @@
-// content/sav.sav in the browser (PLAN.md Phase 5 "Save"): localStorage key
+// content/sav.sav in the browser: localStorage key
 // `octopusboy-sav` holds the exact file text; on storage errors the text stays in memory.
 import type { SaveStore } from '../engine/storage.ts';
 

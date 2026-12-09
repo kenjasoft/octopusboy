@@ -2,14 +2,11 @@
 // the framebuffer; the browser presenter draws the latest published frame.
 import { Surface } from './surface.ts';
 
-export type FlipHook = (screen: Surface, flipIndex: number, vtime: number) => void;
-
 export class Display {
   screen: Surface | null = null;
   /** The last flipped frame (what the player sees). */
   readonly presented = new Uint32Array(640 * 480);
   flips = 0;
-  onFlip: FlipHook | null = null;
 
   /** set_mode((640, 480), flags): a zero-filled XRGB surface. */
   set_mode(size: readonly [number, number]): Surface {
@@ -23,10 +20,9 @@ export class Display {
     return this.screen;
   }
 
-  flip(vtime: number): void {
+  flip(): void {
     const s = this.get_surface();
     this.presented.set(s.px);
-    const i = this.flips++;
-    if (this.onFlip) this.onFlip(s, i, vtime);
+    this.flips++;
   }
 }

@@ -1,9 +1,9 @@
-// Python 2.7.6 `math` module as the game uses it (FINDINGS.md "C runtime").
+// Python 2.7.6 `math` module as the game uses it.
+// "Oracle" = the original game's Windows runtime, measured during the port.
 // sin/cos come from the oracle table: V8 differs from the native msvcr90 on 25 of
 // the 361 inputs the game can make. atan2 models msvcr90's x87 FPATAN (64-bit
 // steps, then rounded to a double): V8's fdlibm atan2 differs on ~18% of inputs,
 // and one ulp changes int(270 - atan2*180/pi) near a diagonal (a Birdie or Heart chase).
-// tests/unit/pymathlib.test.ts checks the oracle hashes.
 import { SINCOS, SINCOS64 } from './mathtable.ts';
 
 export const pi = Math.PI;
@@ -194,15 +194,14 @@ function thetaDD(ay: number, x: number): DD {
 }
 
 /**
- * math.atan2(y, x) as the native msvcr90 computes it on the oracle (FINDINGS.md
- * "C runtime", "atan2"): x87 FPATAN works with 64-bit significands, and the store to a
+ * math.atan2(y, x) as the native msvcr90 computes it on the oracle: x87 FPATAN works with 64-bit significands, and the store to a
  * double rounds again (ties to even). The steps per octant (|t| = atan2(|y|, x)):
  *   x > 0:              round64(t)
  *   x < 0, |y| <= |x|:  round64(pi64 - round64(pi - t))
  *   x < 0, |y| >  |x|:  round64(pi64 - round64(pi/2_64 - (t - pi/2)))
  * with pi64 = FLDPI. t comes from V8's atan2 plus a double-double residual
  * atan((|y| cos a0 - x sin a0) / (x cos a0 + |y| sin a0)).
- * Oracle check (tests/unit/pymathlib.test.ts): equal on all but 142 of 5,000,000
+ * Oracle check (during the port): equal on all but 142 of 5,000,000
  * inputs; those differ by 1 ulp, each within 1/2048 ulp of a rounding midpoint, where
  * the oracle's emulated FPATAN (Rosetta 2) rounds differently. Every int angle and
  * every chase-path step matches.

@@ -1,7 +1,7 @@
 // Software surfaces with SDL 1.2.13 / pygame 1.9.1 blit semantics.
 // Pixels are Uint32 0xAARRGGBB (SDL ARGB8888 / XRGB8888 layout).
 //
-// Kinds (FINDINGS.md "Blits and pixel formats", "Images", "Text"):
+// Kinds:
 //   alpha  ARGB8888 + SRCALPHA (convert_alpha images, Blended text, their
 //          rotations and scalings)
 //   key    colorkey surface; the key pixels are those whose alpha byte is 0
@@ -31,7 +31,7 @@ export class Surface {
   /** SDL_RLEACCELOK flag (set_alpha with RLEACCEL); no effect on any pixel. */
   private rleok = false;
   /**
-   * Performance cache (PLAN.md rule 9: same output). `ver` counts mutations made
+   * Performance cache. `ver` counts mutations made
    * through blit() and fill(); px must not be written any other way after the
    * surface is first used as a blit source.
    */
@@ -58,7 +58,7 @@ export class Surface {
   /**
    * A copy as a fresh load gives it (image.load().convert_alpha(), the
    * load_image cache): same pixels, kind and colorkey, no surface alpha.
-   * Performance (PLAN.md rule 9): while this surface is unmodified, the copy
+   * Performance: while this surface is unmodified, the copy
    * shares its opaqueMasked() result (never written), so it is not computed again.
    */
   freshCopy(): Surface {
@@ -298,7 +298,7 @@ export interface AlphaRuns {
 /**
  * Surface-alpha blend of one XRGB pixel: d + ((s-d)*a >> 8) per channel, the
  * destination's top byte kept (the generic loop of blitSdl). The fast paths
- * below compute the same values (PLAN.md rule 9).
+ * below compute the same values.
  */
 function blitSurfaceAlpha(s: Uint32Array, d: Uint32Array, sw: number, dw: number, sx: number, sy: number, dx: number, dy: number, w: number, h: number, a: number, solid: number | null): void {
   if (solid !== null && a === 128) {
@@ -604,7 +604,7 @@ const ROT = new Map<number, readonly [number, number]>(ROTATE.map(([a, , s, c]) 
 /**
  * transform.rotate(surf, angle) — transform.c:595-692 surf_rotate + rotate() (236-349).
  * The angle is a C float. sin/cos of the game's angles (359, 181, 271) come from the
- * oracle table (msvcr90, FINDINGS.md "C runtime"); other angles use V8 (tests only).
+ * oracle table (msvcr90); other angles use V8.
  */
 export function rotate(src: Surface, angleIn: number): Surface {
   const angle = Math.fround(angleIn);
@@ -725,31 +725,6 @@ export function withColorkey(src: Surface, rgb: readonly number[]): Surface {
     px[i] = rgbv === key ? rgbv : (0xff000000 | rgbv) >>> 0;
   }
   return new Surface(src.w, src.h, 'key', px, key);
-}
-
-/** pygame.image.tostring(surf, 'RGB'). */
-export function toRGB(s: Surface): Uint8Array {
-  const out = new Uint8Array(s.w * s.h * 3);
-  for (let i = 0, o = 0; i < s.px.length; i++, o += 3) {
-    const p = s.px[i];
-    out[o] = (p >>> 16) & 255;
-    out[o + 1] = (p >>> 8) & 255;
-    out[o + 2] = p & 255;
-  }
-  return out;
-}
-
-/** pygame.image.tostring(surf, 'RGBA'): no Amask → 255; colorkey → 0 on key pixels (image.c). */
-export function toRGBA(s: Surface): Uint8Array {
-  const out = new Uint8Array(s.w * s.h * 4);
-  for (let i = 0, o = 0; i < s.px.length; i++, o += 4) {
-    const p = s.px[i];
-    out[o] = (p >>> 16) & 255;
-    out[o + 1] = (p >>> 8) & 255;
-    out[o + 2] = p & 255;
-    out[o + 3] = s.kind === 'opaque' ? 255 : p >>> 24;
-  }
-  return out;
 }
 
 /** Build a surface from RGBA bytes (as stored in the text atlas / fixtures). */

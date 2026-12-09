@@ -1,4 +1,4 @@
-// Generated from public/content (ls). Every asset is preloaded before the gate (PLAN.md Phase 5).
+// Generated from public/content (ls). Every asset is preloaded before the gate.
 export const PNG_FILES = [
   'bg.png',
   'birdie1.png',

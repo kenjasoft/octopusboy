@@ -1,5 +1,5 @@
-// The save file content/sav.sav (FINDINGS.md "Save file"). The engine keeps the
-// exact file text; the browser runtime (Phase 5) backs it with localStorage.
+// The save file content/sav.sav. The engine keeps the
+// exact file text; the browser runtime backs it with localStorage.
 // No DOM access here.
 
 export interface SaveStore {
@@ -9,7 +9,7 @@ export interface SaveStore {
   write(text: string): void;
 }
 
-/** In-memory store (Node tests, headless runner, and the browser fallback). */
+/** In-memory store (the default when no store is given). */
 export class MemoryStore implements SaveStore {
   constructor(private text: string | null = null) {}
   read(): string | null {
