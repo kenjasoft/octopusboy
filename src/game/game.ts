@@ -326,28 +326,29 @@ export function game_module(rt: Runtime) {
         return out;
       };
 
-      Player.right_images = [load_image('octo01.png'), load_image('octo02.png'), load_image('octo09.png'), load_image('octo05.png')];
-      Player.walk_right_images = [load_image('octo03.png'), load_image('octo04.png'), load_image('octo07.png'), load_image('octo08.png')];
-      Player.hurt_images = [load_image('octo10.png'), load_image('octo05.png')];
-      Boss.right_images = [load_image('octo011.png'), load_image('octo021.png'), load_image('octo091.png'), load_image('octo051.png')];
-      Boss.walk_right_images = [load_image('octo031.png'), load_image('octo041.png'), load_image('octo071.png'), load_image('octo081.png')];
-      Boss.hurt_images = [load_image('octo101.png'), load_image('octo051.png')];
-      Brother.images = [load_image('brother1.png'), load_image('brother2.png')];
+      // change: the asset files have kebab-case names (asset-name.png); the old names are in git history.
+      Player.right_images = [load_image('octo-1.png'), load_image('octo-2.png'), load_image('octo-9.png'), load_image('octo-5.png')];
+      Player.walk_right_images = [load_image('octo-3.png'), load_image('octo-4.png'), load_image('octo-7.png'), load_image('octo-8.png')];
+      Player.hurt_images = [load_image('octo-10.png'), load_image('octo-5.png')];
+      Boss.right_images = [load_image('octo-boss-1.png'), load_image('octo-boss-2.png'), load_image('octo-boss-9.png'), load_image('octo-boss-5.png')];
+      Boss.walk_right_images = [load_image('octo-boss-3.png'), load_image('octo-boss-4.png'), load_image('octo-boss-7.png'), load_image('octo-boss-8.png')];
+      Boss.hurt_images = [load_image('octo-boss-10.png'), load_image('octo-boss-5.png')];
+      Brother.images = [load_image('brother-1.png'), load_image('brother-2.png')];
       Player.jump_sound = load_sound('jump.wav');
       Player.spring_sound = load_sound('spring.wav');
-      Player.ink_sound = [load_sound('attack1.wav'), load_sound('attack2.wav'), load_sound('attack3.wav'), load_sound('attack4.wav')];
+      Player.ink_sound = [load_sound('attack-1.wav'), load_sound('attack-2.wav'), load_sound('attack-3.wav'), load_sound('attack-4.wav')];
       Player.float_sound = load_sound('select.wav');
       Player.hit_sound = load_sound('hit.wav');
       MovingPlatformVert.hit_sound = load_sound('hit.wav');
       Player.die_sound = load_sound('die.wav');
       Platform.images = { 'platform-top.png': load_image('platform-top.png'), 'platform-middle.png': load_image('platform-middle.png') };
-      const airPlatformImages = imgs((i) => `platform${i}.png`, 1, 6);
+      const airPlatformImages = imgs((i) => `platform-${i}.png`, 1, 6);
       MovingPlatformVert.images = airPlatformImages;
       MovingPlatformHoriz.images = airPlatformImages;
-      const images1 = imgs((i) => `ink1-${i}.png`, 1, 4);
-      const images2 = imgs((i) => `ink2-${i}.png`, 1, 4);
-      const images3 = imgs((i) => `ink3-${i}.png`, 1, 4);
-      const images4 = imgs((i) => `ink4-${i}.png`, 1, 4);
+      const images1 = imgs((i) => `ink-1-${i}.png`, 1, 4);
+      const images2 = imgs((i) => `ink-2-${i}.png`, 1, 4);
+      const images3 = imgs((i) => `ink-3-${i}.png`, 1, 4);
+      const images4 = imgs((i) => `ink-4-${i}.png`, 1, 4);
       Inker.images1 = images1;
       Inker.images1b = flipAll(images1);
       Inker.images2 = images2;
@@ -356,51 +357,51 @@ export function game_module(rt: Runtime) {
       Inker.images3b = flipAll(images3);
       Inker.images4 = images4;
       Inker.images4b = flipAll(images4);
-      Enemy.left_images2 = imgs((i) => `smiley${i}.png`, 1, 3);
-      Enemy.left_images1 = imgs((i) => `leggy${i}.png`, 1, 3);
-      Enemy.left_images3 = imgs((i) => `shooty${i}.png`, 1, 4);
-      Enemy.left_images4 = [load_image('birdie3.png'), load_image('birdie4.png')];
-      Enemy.left_images4flying = [load_image('birdie1.png'), load_image('birdie2.png')];
-      TipGuy.right_images = [load_image('froggy1.png'), load_image('froggy2.png'), load_image('froggy3.png'), load_image('froggy4.png')];
-      TipGuy.standing_right = [load_image('froggy6.png'), load_image('froggy7.png')];
-      TipGuy.surprise = load_image('froggy5.png');
-      EnemyDie.left_images = [load_image('leggy3.png'), load_image('smiley3.png'), load_image('shooty4.png'), load_image('birdie5.png'), load_image('octo101.png')];
-      EnemyDie.imagesExpSmiley = imgs((i) => `smileyexp${i}.png`, 1, 4);
-      EnemyDie.imagesExpShooty = imgs((i) => `shootyexp${i}.png`, 1, 4);
-      EnemyDie.imagesExpLeggy = imgs((i) => `leggyexp${i}.png`, 1, 4);
-      EnemyDie.imagesExpBirdie = [load_image('birdieexp1.png'), load_image('birdieexp2.png'), load_image('birdieexp3.png')];
-      EnemyDie.diesound = load_sound('enemypoof.wav');
+      Enemy.left_images2 = imgs((i) => `smiley-${i}.png`, 1, 3);
+      Enemy.left_images1 = imgs((i) => `leggy-${i}.png`, 1, 3);
+      Enemy.left_images3 = imgs((i) => `shooty-${i}.png`, 1, 4);
+      Enemy.left_images4 = [load_image('birdie-3.png'), load_image('birdie-4.png')];
+      Enemy.left_images4flying = [load_image('birdie-1.png'), load_image('birdie-2.png')];
+      TipGuy.right_images = [load_image('froggy-1.png'), load_image('froggy-2.png'), load_image('froggy-3.png'), load_image('froggy-4.png')];
+      TipGuy.standing_right = [load_image('froggy-6.png'), load_image('froggy-7.png')];
+      TipGuy.surprise = load_image('froggy-5.png');
+      EnemyDie.left_images = [load_image('leggy-3.png'), load_image('smiley-3.png'), load_image('shooty-4.png'), load_image('birdie-5.png'), load_image('octo-boss-10.png')];
+      EnemyDie.imagesExpSmiley = imgs((i) => `smiley-exp-${i}.png`, 1, 4);
+      EnemyDie.imagesExpShooty = imgs((i) => `shooty-exp-${i}.png`, 1, 4);
+      EnemyDie.imagesExpLeggy = imgs((i) => `leggy-exp-${i}.png`, 1, 4);
+      EnemyDie.imagesExpBirdie = [load_image('birdie-exp-1.png'), load_image('birdie-exp-2.png'), load_image('birdie-exp-3.png')];
+      EnemyDie.diesound = load_sound('enemy-poof.wav');
       PlayerDie.diesound = load_sound('die.wav');
-      Glow.images = imgs((i) => `glow${i}.png`, 1, 17);
-      ItemRise.images = [load_image('coin05.png'), load_image('droplet4.png'), load_image('sushi4.png')];
-      Heart.images = imgs((i) => `heart${i}.png`, 1, 5);
-      Sushi.images = imgs((i) => `sushi${i}.png`, 0, 5);
-      LevelUp.levelupsound = load_sound('levelup.wav');
-      Coin.images = imgs((i) => `coin0${i}.png`, 0, 6); // "coin0%s.png" % i
-      ItemDie.imagesD = imgs((i) => `sparkle1-${i}.png`, 1, 6);
-      ItemDie.imagesC = imgs((i) => `sparkle2-${i}.png`, 1, 6);
-      ItemDie.imagesL = imgs((i) => `sparkle3-${i}.png`, 1, 6);
-      PlayerDie.images = imgs((i) => `split${i}.png`, 1, 15);
-      PlayerDie.poofimages = imgs((i) => `playerexp${i}.png`, 1, 4);
-      Finish.images = imgs((i) => `goal${i}.png`, 1, 6);
-      Droplet.images = imgs((i) => `droplet${i}.png`, 0, 5);
-      Lamp.images = [load_image('lamp1.png'), load_image('lamp2.png'), load_image('lamp3.png'), load_image('lamp2.png'), load_image('lamp4.png')];
-      Pole.images = [load_image('pole.png'), load_image('pole2.png')];
-      Hydrant.images = imgs((i) => `hydrant${i}.png`, 1, 15);
-      Tower.images = imgs((i) => `tower${i}.png`, 1, 9);
+      Glow.images = imgs((i) => `glow-${i}.png`, 1, 17);
+      ItemRise.images = [load_image('coin-5.png'), load_image('droplet-4.png'), load_image('sushi-4.png')];
+      Heart.images = imgs((i) => `heart-${i}.png`, 1, 5);
+      Sushi.images = imgs((i) => `sushi-${i}.png`, 0, 5);
+      LevelUp.levelupsound = load_sound('level-up.wav');
+      Coin.images = imgs((i) => `coin-${i}.png`, 0, 6); // "coin0%s.png" % i
+      ItemDie.imagesD = imgs((i) => `sparkle-1-${i}.png`, 1, 6);
+      ItemDie.imagesC = imgs((i) => `sparkle-2-${i}.png`, 1, 6);
+      ItemDie.imagesL = imgs((i) => `sparkle-3-${i}.png`, 1, 6);
+      PlayerDie.images = imgs((i) => `split-${i}.png`, 1, 15);
+      PlayerDie.poofimages = imgs((i) => `player-exp-${i}.png`, 1, 4);
+      Finish.images = imgs((i) => `goal-${i}.png`, 1, 6);
+      Droplet.images = imgs((i) => `droplet-${i}.png`, 0, 5);
+      Lamp.images = [load_image('lamp-1.png'), load_image('lamp-2.png'), load_image('lamp-3.png'), load_image('lamp-2.png'), load_image('lamp-4.png')];
+      Pole.images = [load_image('pole-1.png'), load_image('pole-2.png')];
+      Hydrant.images = imgs((i) => `hydrant-${i}.png`, 1, 15);
+      Tower.images = imgs((i) => `tower-${i}.png`, 1, 9);
       Spikes.image = load_image('spikes.png');
-      EnemyShot.images = imgs((i) => `shot${i}.png`, 1, 3);
-      Spring.images1 = imgs((i) => `spring1-${i}.png`, 1, 6);
-      Spring.images2 = imgs((i) => `spring2-${i}.png`, 1, 6);
+      EnemyShot.images = imgs((i) => `shot-${i}.png`, 1, 3);
+      Spring.images1 = imgs((i) => `spring-1-${i}.png`, 1, 6);
+      Spring.images2 = imgs((i) => `spring-2-${i}.png`, 1, 6);
       AirPlatform.images = airPlatformImages;
-      this.skyline = imgs((i) => `skyline${i}.png`, 1, 8);
+      this.skyline = imgs((i) => `skyline-${i}.png`, 1, 8);
 
       this.nextlevelsound = load_sound('next.wav');
       this.finishsound = load_sound('start.wav');
       this.coinsound = load_sound('squish.wav');
       this.dropletsound = load_sound('droplet.wav');
       this.heartsound = load_sound('heart.wav');
-      this.levelupsound = load_sound('levelup.wav');
+      this.levelupsound = load_sound('level-up.wav');
       this.oneupsound = load_sound('1up.wav');
       this.frog = load_sound('frog.wav');
 
@@ -478,11 +479,11 @@ export function game_module(rt: Runtime) {
       }
       this.player = new Player([0, 0]); // before the Level: first in `sprites`
       this.clock = pygame.time.Clock();
-      this.bg = load_image('bg.png');
+      this.bg = load_image('background.png');
       this.stats = 'stats.png';
       try {
         this.level = new Level(this.lvl);
-      } catch { // bare except (e.g. lvl16.png does not exist)
+      } catch { // bare except (e.g. level-16.png does not exist)
         this.lvl = 1;
         this.level = new Level(this.lvl);
       }
@@ -502,8 +503,8 @@ export function game_module(rt: Runtime) {
       this.heart1 = load_image('heart-full.png');
       this.heart2 = load_image('heart-empty.png');
       this.hud = load_image('hud.png');
-      this.heroimg = load_image('octo01.png');
-      this.coinimg = load_image('coin02.png');
+      this.heroimg = load_image('octo-1.png');
+      this.coinimg = load_image('coin-2.png');
       this.coinren = this.font.render(pyFormat('%02d', this.numcoinslevel), 1, globals.red);
       this.tilde = this.font.render('~', 1, globals.gray);
       this.dash = this.fontL.render('-', 1, globals.gray);
@@ -527,7 +528,7 @@ export function game_module(rt: Runtime) {
           '',
           '',
           'IT IS                    ',
-          'A QUIET NIGHT IN THE CITY'], 'start_cutscene1.png', true);
+          'A QUIET NIGHT IN THE CITY'], 'start-cutscene-1.png', true);
         yield* cutscene(this.screen, ['',
           '',
           '',
@@ -546,12 +547,12 @@ export function game_module(rt: Runtime) {
           'ON THE                    ',
           'SIDEWALK                  ',
           '',
-          ''], 'start_cutscene2.png', true);
+          ''], 'start-cutscene-2.png', true);
         yield* cutscene(this.screen, ['SUDDENLY       ',
           'AN ABRUPT SOUND',
           'WAKES YOU      ',
           ''], null, true);
-        yield* cutscene(this.screen, [''], 'start_cutscene3-1.png;start_cutscene3-2.png;start_cutscene3-3.png;start_cutscene3-4.png', true);
+        yield* cutscene(this.screen, [''], 'start-cutscene-3-1.png;start-cutscene-3-2.png;start-cutscene-3-3.png;start-cutscene-3-4.png', true);
         yield* cutscene(this.screen, ['',
           '',
           '',
@@ -563,7 +564,7 @@ export function game_module(rt: Runtime) {
           'TAKEN',
           '',
           ''],
-        'start_cutscene4.png', true);
+        'start-cutscene-4.png', true);
         yield* cutscene(this.screen, ['UP AHEAD                ',
           'A SINISTER RED FIGURE   ',
           'HASTENS AWAY            ',
@@ -606,7 +607,7 @@ export function game_module(rt: Runtime) {
       pygame.event.set_allowed([QUIT, KEYDOWN, KEYUP]);
       this.frame = 0;
       this.nextlevelsound.play();
-      play_music(`city${random.randint(1, 4)}.ogg`); // "city%d.ogg" % random.randint(1,4)
+      play_music(`city-${random.randint(1, 4)}.ogg`); // "city%d.ogg" % random.randint(1,4)
     }
 
     // game.py:450
@@ -718,7 +719,7 @@ export function game_module(rt: Runtime) {
         '',
         '',
         '',
-        '                       FIN'], 'end_cutscene1.png', true);
+        '                       FIN'], 'end-cutscene-1.png', true);
       yield* this.show_stat_screen();
       this.running = 0;
     }

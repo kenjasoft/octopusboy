@@ -50,7 +50,7 @@ export class BrowserAssets implements AssetSource {
     return s;
   }
 
-  /** A missing file throws, like a failed open (lvl16.png → Game falls back to level 1). */
+  /** A missing file throws, like a failed open (level-16.png → Game falls back to level 1). */
   file(name: string): Uint8Array {
     const b = this.files.get(name);
     if (!b) throw new Error(`No such file: ${name}`);

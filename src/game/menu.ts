@@ -35,8 +35,9 @@ export function menu_module(rt: Runtime) {
       this.x = 0;
       this.y = 0;
       this.font = pygame.font.Font(filepath('font.ttf'), 16);
-      this.selectsound = load_sound('menuselect.wav');
-      this.startsound = load_sound('menustart.wav');
+      // change: the asset files have kebab-case names (asset-name.png); the old names are in git history.
+      this.selectsound = load_sound('menu-select.wav');
+      this.startsound = load_sound('menu-start.wav');
       this.option = 0;
       this.width = 1;
       this.color = [0, 0, 0];

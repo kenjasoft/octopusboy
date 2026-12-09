@@ -23,7 +23,7 @@ export function level_module(rt: Runtime) {
 
     // level.py:8. A missing lvlN.png raises pygame.error (Game.__init__ and next_level catch it).
     constructor(lvl = 1) {
-      this.level = pygame.image.load(filepath(`lvl${lvl}.png`)).convert_alpha(); // "lvl%d.png" % lvl
+      this.level = pygame.image.load(filepath(`level-${lvl}.png`)).convert_alpha(); // "lvl%d.png" % lvl; change: assets renamed to kebab-case
       this.x = 0;
       this.y = 0;
       const height = this.level.get_height();

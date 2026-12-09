@@ -156,8 +156,8 @@ presenter.put(null);
 requestAnimationFrame(frame);
 BrowserAssets.load().then((a) => {
   // Scale every image the game loads with content.load_image now, so no launch,
-  // level build or cutscene does it in a frame (the lvlN.png maps are not scaled).
-  warmImageCache(a, imageCache, PNG_FILES.filter((n) => !/^lvl\d+\.png$/.test(n)));
+  // level build or cutscene does it in a frame (the level-N.png maps are not scaled).
+  warmImageCache(a, imageCache, PNG_FILES.filter((n) => !/^level-\d+\.png$/.test(n)));
   assets = a;
   showIdle();
 }, (e) => {

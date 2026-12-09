@@ -17,7 +17,8 @@ export function main_module(rt: Runtime) {
     pygame.mouse.set_visible(false);
     pygame.event.set_allowed(null);
     const screen = pygame.display.set_mode([640, 480], BLEND_RGB_ADD);
-    pygame.display.set_icon(pygame.image.load(content.filepath('coinicon.png')).convert_alpha());
+    // change: the asset files have kebab-case names (asset-name.png); the old names are in git history.
+    pygame.display.set_icon(pygame.image.load(content.filepath('coin-icon.png')).convert_alpha());
     screen.set_alpha(255, RLEACCEL);
     yield* new titlescreen.TitleScreen().__init__(screen, skip);
   }

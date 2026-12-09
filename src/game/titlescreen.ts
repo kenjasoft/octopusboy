@@ -33,7 +33,7 @@ export function titlescreen_module(rt: Runtime) {
   function* RunGame(screen: Surface, skip: number): Blocking {
     pygame.mixer.stop();
     pygame.mixer.music.stop();
-    load_sound('menustart.wav').play();
+    load_sound('menu-start.wav').play();
     yield* new Game().__init__(screen, false, skip);
     if (pendingContinue) yield* ContinueGame(screen, 0); // change: see requestContinue
   }
@@ -46,7 +46,7 @@ export function titlescreen_module(rt: Runtime) {
       pendingContinue = false;
       pygame.mixer.stop();
       pygame.mixer.music.stop();
-      load_sound('menustart.wav').play();
+      load_sound('menu-start.wav').play();
       if (game !== null) {
         game.running = 0;
         game = null;
@@ -145,8 +145,9 @@ export function titlescreen_module(rt: Runtime) {
       this.menu.set_highlight_color(globals.purple);
       this.menu.set_normal_color(globals.white);
       this.menu.set_font(pygame.font.Font(filepath('font.ttf'), 16));
-      this.bg = load_image('bg.png');
-      this.sleepy = load_image('sleeping2.png');
+      // change: the asset files have kebab-case names (asset-name.png); the old names are in git history.
+      this.bg = load_image('background.png');
+      this.sleepy = load_image('sleeping.png');
       this.font = pygame.font.Font(filepath('font.ttf'), 16);
       this.titleFont = pygame.font.Font(filepath('font.ttf'), 32);
       this.renTitle = this.titleFont.render('OctopusBoy', 1, globals.purple);
@@ -156,8 +157,8 @@ export function titlescreen_module(rt: Runtime) {
       this.fontZ2 = pygame.font.Font(filepath('font.ttf'), 8).render('z', 1, globals.white);
       this.fontZ3 = pygame.font.Font(filepath('font.ttf'), 10).render('z', 1, globals.white);
       this.towerImages = [];
-      for (let i = 1; i < 8; i++) this.towerImages.push(load_image(`skyline${i}.png`)); // "skyline%d.png" % i
-      const music = load_sound(`city${random.randint(1, 4)}.ogg`); // "city%d.ogg" % random.randint(1,4)
+      for (let i = 1; i < 8; i++) this.towerImages.push(load_image(`skyline-${i}.png`)); // "skyline%d.png" % i
+      const music = load_sound(`city-${random.randint(1, 4)}.ogg`); // "city%d.ogg" % random.randint(1,4)
       this.randNum = random.randint(0, 6);
       this.zcount = 0;
 
