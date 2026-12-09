@@ -43,6 +43,8 @@ const baseName = (path: string): string => path.replace(/^.*[\\/]/, '');
 export class Mixer {
   /** audio.txt lines without the trailing newline. */
   readonly log: string[] = [];
+  /** Keep the log (tests). The browser turns it off, so it does not grow for the whole session. */
+  logging = true;
   readonly music: Music;
 
   constructor(private readonly vc: VirtualClock, readonly backend: MixerBackend) {
@@ -51,6 +53,7 @@ export class Mixer {
 
   /** @internal */
   _log(call: string, detail = ''): void {
+    if (!this.logging) return;
     this.log.push(`${this.vc.now} ${call} ${detail}`.trimEnd());
   }
 

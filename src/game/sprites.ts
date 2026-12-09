@@ -22,6 +22,17 @@ export function sprites_module(rt: Runtime) {
   /** pygame.sprite.Sprite.kill(s): the base kill, never an override. */
   const spriteKill = (s: Sprite): void => Sprite.prototype.kill.call(s);
 
+  /**
+   * Change (not in the original): a hit that takes a heart drops the ink level
+   * by one, with 0 XP in the new level (4 → 3, 3 → 2, 2 → 1, 1 → 1). The
+   * original set XP to 0 on every frame of contact.
+   */
+  const drop_ink_level = (): void => {
+    if (globals.exp >= globals.lvl4) globals.exp = globals.lvl3;
+    else if (globals.exp >= globals.lvl3) globals.exp = globals.lvl2;
+    else globals.exp = 0;
+  };
+
   const TOP_SIDE = 0; // sprites.py:6
   const BOTTOM_SIDE = 2;
   const LEFT_SIDE = 3;
@@ -244,6 +255,7 @@ export function sprites_module(rt: Runtime) {
         Player.hit_sound.play();
         this.hit_timer = 50;
         this.redflash_timer = 9;
+        drop_ink_level();
         if (!rt.invincible) this.hp -= 1; // DEV CHEAT: infinite hearts
         if (this.hp <= 0) {
           this.kill();
@@ -267,6 +279,7 @@ export function sprites_module(rt: Runtime) {
         Player.hit_sound.play();
         this.hit_timer = 50;
         this.redflash_timer = 9;
+        drop_ink_level();
         if (!rt.invincible) this.hp -= 1; // DEV CHEAT: infinite hearts
         if (this.hp <= 0) {
           this.kill();
@@ -473,7 +486,7 @@ export function sprites_module(rt: Runtime) {
       this.ink = new Inker(this.rect.center, this.facing, 0, this);
       this.ink.kill();
       this.still_timer = 0;
-      this.hp = 6;
+      this.hp = 4; // balance: was 6
       this.playerx = 0;
       this.hit_timer = 0;
       this.dead = false;
@@ -1157,8 +1170,8 @@ export function sprites_module(rt: Runtime) {
             const oldx = this.x;
             const oldy = this.y;
             this.angle = pyInt(270.0 - (angle * 180) / pi);
-            this.x += sin(radians(this.angle)) * 1.6;
-            this.y += cos(radians(this.angle)) * 1.6;
+            this.x += sin(radians(this.angle)) * 1.3; // balance: was 1.6
+            this.y += cos(radians(this.angle)) * 1.3; // balance: was 1.6
             if (this.x < oldx) {
               this.images = Enemy.left_images4flying;
             } else if (this.x > oldx) {
@@ -1513,7 +1526,7 @@ export function sprites_module(rt: Runtime) {
     // sprites.py:984
     override update(): void {
       this.rect.center = [this.x, this.y];
-      const speed = 4;
+      const speed = 3; // balance: was 4
       this.x += sin(radians(this.angle)) * speed;
       this.y += cos(radians(this.angle)) * speed;
       this.image = EnemyShot.images[pyMod(pyDiv(this.count, 3), 2)];

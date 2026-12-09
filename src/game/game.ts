@@ -580,6 +580,10 @@ export function game_module(rt: Runtime) {
     *intro_level(): Blocking {
       this.numcoinslevel = 0;
       this.remaining_time = 3300;
+      // Change: hiding behind a lamp, hydrant or pole does not carry into the next level.
+      this.vulnerable_lamp = true;
+      this.vulnerable_hydrant = true;
+      this.vulnerable_pole = true;
 
       this.player.redflash_timer = -1;
       this.greenflash_timer = -1;
@@ -729,6 +733,7 @@ export function game_module(rt: Runtime) {
           pygame.display.flip();
           const e = yield* pygame.event.wait();
           if (e.type === KEYDOWN && e.key === K_RETURN) {
+            rt.pauseRequested = false; // change: a focus loss during the pause does not pause again
             pygame.mixer.unpause();
             pygame.mixer.music.unpause();
             return;
@@ -873,12 +878,14 @@ export function game_module(rt: Runtime) {
               if (this.boss.alive()) {
                 for (const s of this.ink as Iterable<Collidable>) {
                   if (s.rect.colliderect(this.boss.rect)) {
-                    this.greenflash_timer = 9;
+                    // Change: flash only when the hit counts (not during the boss's 50-frame immunity).
+                    const hpBefore = this.boss.hp;
                     this.boss.hit(this.player);
+                    if (this.boss.hp < hpBefore) this.greenflash_timer = 9;
                   }
                 }
-                if (this.player.rect.colliderect(this.boss.rect)) {
-                  globals.exp -= globals.exp;
+                // Change: a dying boss does no contact damage. The XP drop is in Player.bosshit.
+                if (this.player.rect.colliderect(this.boss.rect) && !this.boss.dead) {
                   this.player.bosshit(this.boss);
                 }
               } else {
@@ -953,8 +960,7 @@ export function game_module(rt: Runtime) {
           }
           if (s.rect.colliderect(this.player.rect)) {
             if (this.vulnerable_lamp === true && this.vulnerable_hydrant === true && this.vulnerable_pole === true) {
-              globals.exp -= globals.exp;
-              this.player.hit(s);
+              this.player.hit(s); // change: the XP drop is in Player.hit
               s.kill();
             }
           }
@@ -1066,6 +1072,8 @@ export function game_module(rt: Runtime) {
                 new ItemDie(c.rect.center, 'sushi');
                 if (globals.exp < globals.lvl4) {
                   new LevelUp(this.player);
+                } else {
+                  this.levelupsound.play(); // change: as for a sushi taken by touch
                 }
                 if (globals.exp < globals.lvl2) {
                   globals.exp = globals.lvl2;
@@ -1120,15 +1128,14 @@ export function game_module(rt: Runtime) {
         for (const b of this.enemies as Iterable<EnemyT>) {
           if (b.rect.colliderect(this.camera.rect)) {
             if (b.type === 'shooty') {
-              if (!random.randrange(40)) {
+              if (!random.randrange(60)) { // balance: was 40
                 new EnemyShot(b.rect.center);
               }
             }
           }
           if (this.player.rect.colliderect(b.rect)) {
             if (this.vulnerable_lamp === true && this.vulnerable_hydrant === true && this.vulnerable_pole === true) {
-              globals.exp -= globals.exp;
-              this.player.hit(b);
+              this.player.hit(b); // change: the XP drop is in Player.hit
             }
             if (b.type === 'birdie') {
               b.hit = true;
@@ -1186,6 +1193,12 @@ export function game_module(rt: Runtime) {
               yield* this.paused();
             }
           }
+        }
+        // Change: pause when the page lost focus or was hidden (the browser sets the request).
+        // Only when Return can unpause (keys allowed) and paused() can run (frame < -10);
+        // otherwise the request waits for such a frame.
+        if (rt.pauseRequested && this.running && this.frame < -10 && pygame.event.get_allowed(KEYDOWN)) {
+          yield* this.paused();
         }
         pygame.event.pump();
 

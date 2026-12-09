@@ -114,6 +114,7 @@ async function launch(): Promise<void> {
   // The recording replays only without the cheat (the oracle has no infinite hearts).
   recorder = devRecord && !devInvincible ? new Recorder(seed, save.read(), new Date()) : null;
   rt = new Runtime(assets, mixer!, { seed, save, invincible: devInvincible, imageCache });
+  rt.pg.mix.logging = E2E; // only the e2e tests read the audio log; elsewhere it would grow all session
   e2e?.onLaunch(rt);
   sched = rt.start();
   shownFlips = 0;
@@ -178,11 +179,19 @@ window.addEventListener('blur', (e) => {
   const t = timeline.stamp(e.timeStamp);
   for (const k of held) post({ t, type: 'up', key: k });
   held.clear();
+  if (rt) rt.pauseRequested = true; // a running level shows PAUSED
 });
 
 document.addEventListener('visibilitychange', () => {
   // Virtual time stands still while the tab is hidden (rAF does not run then).
-  if (!document.hidden) timeline.resync(performance.now());
+  // The audio stops too, and a running level shows PAUSED when the tab comes back.
+  if (document.hidden) {
+    if (phase === 'running' && rt) rt.pauseRequested = true;
+    void audioCtx?.suspend().catch(() => {});
+  } else {
+    timeline.resync(performance.now());
+    if (phase === 'running') void audioCtx?.resume().catch(() => {});
+  }
 });
 
 presenter.put(null);

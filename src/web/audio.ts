@@ -38,8 +38,13 @@ export class WebAudioMixer implements MixerBackend {
 
   static async create(ctx: AudioContext, files: Map<string, Uint8Array>): Promise<WebAudioMixer> {
     const buffers = new Map<string, AudioBuffer>();
+    // A file the browser cannot decode is skipped (its plays are silent); the others still play.
     await Promise.all([...files].map(async ([name, bytes]) => {
-      buffers.set(name, await ctx.decodeAudioData(bytes.slice().buffer));
+      try {
+        buffers.set(name, await ctx.decodeAudioData(bytes.slice().buffer));
+      } catch (e) {
+        console.warn(`audio: cannot decode ${name}`, e);
+      }
     }));
     return new WebAudioMixer(ctx, buffers);
   }

@@ -122,6 +122,17 @@ export class EventSystem {
       }
       this.enqueue({ type: down ? KEYDOWN : KEYUP, key: r.key });
     }
+    // Forget processed events, so the list does not grow for the whole session.
+    // Keep the last processed one: postRaw orders new events after its time.
+    if (this.rawPos >= 256) {
+      this.raw.splice(0, this.rawPos - 1);
+      this.rawPos = 1;
+    }
+  }
+
+  /** pygame.event.get_allowed(type). */
+  get_allowed(type: number): boolean {
+    return this.allowed[type] === 1;
   }
 
   /** pygame.event.get(). */

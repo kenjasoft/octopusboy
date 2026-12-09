@@ -20,6 +20,14 @@ export function titlescreen_module(rt: Runtime) {
   // titlescreen.py:10 `global game`. Set by TitleScreen.__init__ (None) and by
   // ContinueGame after its Game returns; RunGame never sets it.
   let game: GameT | null = null;
+  /** Change: "yes" on the CONTINUE? screen sets this; the new game starts after the old one has ended. */
+  let pendingContinue = false;
+  function requestContinue(): void {
+    pendingContinue = true;
+  }
+  function continuePending(): boolean {
+    return pendingContinue;
+  }
 
   // titlescreen.py:12
   function* RunGame(screen: Surface, skip: number): Blocking {
@@ -27,21 +35,28 @@ export function titlescreen_module(rt: Runtime) {
     pygame.mixer.music.stop();
     load_sound('menustart.wav').play();
     yield* new Game().__init__(screen, false, skip);
+    if (pendingContinue) yield* ContinueGame(screen, 0); // change: see requestContinue
   }
 
   // titlescreen.py:18
+  // Change: a loop. Each "yes" on CONTINUE? starts the next game here, after the
+  // previous game has ended, so the call depth and memory stay constant.
   function* ContinueGame(screen: Surface, skip: number): Blocking {
-    pygame.mixer.stop();
-    pygame.mixer.music.stop();
-    load_sound('menustart.wav').play();
-    if (game !== null) {
-      game.running = 0;
-      game = null;
-    }
-    // `game = Game(...)`: the name is bound only after the whole Game has run.
-    const g = new Game();
-    yield* g.__init__(screen, true, skip);
-    game = g;
+    do {
+      pendingContinue = false;
+      pygame.mixer.stop();
+      pygame.mixer.music.stop();
+      load_sound('menustart.wav').play();
+      if (game !== null) {
+        game.running = 0;
+        game = null;
+      }
+      // `game = Game(...)`: the name is bound only after the whole Game has run.
+      const g = new Game();
+      yield* g.__init__(screen, true, skip);
+      game = g;
+      skip = 0;
+    } while (pendingContinue);
   }
 
   // titlescreen.py:28
@@ -163,6 +178,7 @@ export function titlescreen_module(rt: Runtime) {
     // titlescreen.py:114
     *main_loop(): Blocking {
       for (;;) {
+        rt.pauseRequested = false; // change: auto-pause applies only to a running level
         this.frame -= 2;
         yield* this.clock.tick(55);
 
@@ -219,5 +235,5 @@ export function titlescreen_module(rt: Runtime) {
     }
   }
 
-  return { RunGame, ContinueGame, Help, Credits, TitleScreen, get game(): GameT | null { return game; } };
+  return { RunGame, ContinueGame, Help, Credits, TitleScreen, requestContinue, continuePending, get game(): GameT | null { return game; } };
 }

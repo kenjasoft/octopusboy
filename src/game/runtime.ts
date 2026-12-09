@@ -56,6 +56,12 @@ export class Runtime {
   readonly imageCache: Map<string, Surface>;
   /** DEV CHEAT, see RuntimeOptions.invincible. Always false in tests and in the production build. */
   readonly invincible: boolean;
+  /**
+   * Set by the browser when the page loses focus or is hidden. A running level
+   * pauses at its next possible frame (Game.main_loop); the title and the
+   * cutscenes clear it (nothing to pause there).
+   */
+  pauseRequested = false;
 
   // Modules. Python imports them in a cycle (main → titlescreen → game → cutscene →
   // titlescreen); the port builds them in dependency order, and cutscene.Yes looks up

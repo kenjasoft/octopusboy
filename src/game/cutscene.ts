@@ -18,9 +18,12 @@ export function cutscene_module(rt: Runtime) {
   /** Reads the module global at each check (as Python does). */
   const quitNow = (): boolean => mod.quit;
 
-  // cutscene.py:11. `titlescreen.ContinueGame` is looked up at call time (import cycle).
-  function* Yes(screen: Surface, skip: number): Blocking {
-    yield* rt.titlescreen.ContinueGame(screen, skip);
+  // cutscene.py:11. Change: the original ran a whole new Game in here, inside the old
+  // one, so every continue kept the old game in memory. Now "yes" only asks for a
+  // continue: the CONTINUE? screen returns, the old game ends, and
+  // titlescreen.RunGame/ContinueGame start the new game (titlescreen.ts).
+  function Yes(_screen: Surface, _skip: number): void {
+    rt.titlescreen.requestContinue();
     const quit = true; // a local (no `global quit`)
     void quit;
   }
@@ -103,10 +106,12 @@ export function cutscene_module(rt: Runtime) {
       menu.set_normal_color(globals.white);
       menu.set_font(pygame.font.Font(filepath('font.ttf'), 20));
       const events = pygame.event.get();
-      yield* menu.update(events); // "yes" runs a whole nested Game in here
+      yield* menu.update(events);
+      if (rt.titlescreen.continuePending()) return; // change: "yes" ends this screen at once
       menu.draw(screen);
     }
     for (;;) {
+      rt.pauseRequested = false; // change: auto-pause applies only to a running level
       if (quitNow() === true) {
         return;
       }
@@ -115,6 +120,7 @@ export function cutscene_module(rt: Runtime) {
       const events = pygame.event.get();
       if (continueScreen) {
         yield* menu!.update(events);
+        if (rt.titlescreen.continuePending()) return; // change: "yes" ends this screen at once
       }
       for (const e of events) {
         if (e.type === QUIT) {
@@ -126,7 +132,8 @@ export function cutscene_module(rt: Runtime) {
             pygame.mixer.music.stop();
             return;
           }
-          if (e.key === K_SPACE || e.key === K_RETURN) {
+          // Change: on the CONTINUE? screen only Return chooses (Space always meant "no").
+          if (e.key === K_RETURN || (e.key === K_SPACE && !continueScreen)) {
             if (continueScreen) {
               return;
             }

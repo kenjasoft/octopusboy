@@ -70,6 +70,7 @@ export class PG {
     pump: (): void => this.ev.pump(),
     wait: (): Blocking<PgEvent> => this.ev.wait(),
     set_allowed: (types: null | number | readonly number[]): void => this.ev.set_allowed(types),
+    get_allowed: (type: number): boolean => this.ev.get_allowed(type),
   };
 
   // pygame.key

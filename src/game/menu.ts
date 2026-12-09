@@ -80,15 +80,17 @@ export function menu_module(rt: Runtime) {
           if (e.key === K_DOWN) {
             this.selectsound.play();
             this.option += 1;
+            if (this.option > this.options.length - 1) this.option = 0; // change: wrap at once
           }
           if (e.key === K_UP) {
             this.selectsound.play();
             this.option -= 1;
+            if (this.option < 0) this.option = this.options.length - 1; // change: wrap at once
           }
           if (e.key === K_RETURN) {
             this.startsound.play();
-            // Python indexing: -1 selects the last entry; len(options) raises IndexError
-            // (both reachable when DOWN/UP and RETURN arrive in one event batch).
+            // Change: the index always is valid here (it wraps at once above). The original
+            // wrapped only after the loop, so DOWN/UP + RETURN in one batch crashed or quit.
             const r = pyIndex(this.options, this.option)[1]();
             if (r) yield* r;
           }
