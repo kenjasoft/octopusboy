@@ -100,6 +100,9 @@ export function titlescreen_module(rt: Runtime) {
       '   sound                         ',
       '       &                         ',
       '    code                         ',
+      // change: new author name. Each line is centered with its trailing spaces
+      // (16 px monospace), and the column is right-aligned at x=184. The name has
+      // 10 characters, so it has 27 spaces: it ends at x=184 and starts at x=24.
       'kenjasoft<                           '], 'credits.png');
   }
 
@@ -151,7 +154,7 @@ export function titlescreen_module(rt: Runtime) {
       this.font = pygame.font.Font(filepath('font.ttf'), 16);
       this.titleFont = pygame.font.Font(filepath('font.ttf'), 32);
       this.renTitle = this.titleFont.render('OctopusBoy', 1, globals.purple);
-      this.renSub1 = this.font.render('kenjasoft', 1, globals.white);
+      this.renSub1 = this.font.render('kenjasoft', 1, globals.white); // change: new author name
       this.renSub2 = this.font.render('© 2015', 1, globals.white); // u"© 2015"
       this.fontZ1 = pygame.font.Font(filepath('font.ttf'), 6).render('z', 1, globals.white);
       this.fontZ2 = pygame.font.Font(filepath('font.ttf'), 8).render('z', 1, globals.white);
@@ -214,8 +217,10 @@ export function titlescreen_module(rt: Runtime) {
 
         this.screen.blit(this.towerImages[this.randNum], [0, 0]);
         this.screen.blit(this.renTitle, [320 - pyDiv(this.renTitle.get_width(), 2), this.titleY]);
-        this.screen.blit(this.renSub1, [this.subX1, 230]);
-        this.screen.blit(this.renSub2, [this.subX2, 230]);
+        // change: "kenjasoft" is 32 px wider than the old 7-character name. Both parts of
+        // the line stop 16 px further left, so "© 2015  kenjasoft" stays centered under the title.
+        this.screen.blit(this.renSub1, [this.subX1 - 16, 230]);
+        this.screen.blit(this.renSub2, [this.subX2 - 16, 230]);
         this.screen.blit(this.sleepy, [480, 300]);
 
         this.zcount += 1;

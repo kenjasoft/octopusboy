@@ -69,7 +69,7 @@ export function cutscene_module(rt: Runtime) {
         } else if (line === 'help') {
           const ren = titleFont.render(line, 1, globals.white, globals.black);
           image.blit(ren, [416, y * (font.get_height() + 3)]);
-        } else if (line.includes('kenjasoft') || line.includes('mawia')) {
+        } else if (line.includes('kenjasoft') || line.includes('mawia')) { // change: new credits name (drawn in black)
           const ren = font.render(line, 1, globals.black);
           image.blit(ren, [320 - pyDiv(ren.get_width(), 2), y * (font.get_height() + 3)]);
         } else if (line.includes('m ') && line.includes('s')) {
