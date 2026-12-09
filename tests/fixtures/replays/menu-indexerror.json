@@ -1,0 +1,12 @@
+{"description":"DOWN and RETURN in one pump on \"quit\": options[5] raises IndexError","seed":14,"save":null,"frames":null,"events":[{"t":4800,"type":"down","key":"down"},
+{"t":4850,"type":"up","key":"down"},
+{"t":4900,"type":"down","key":"down"},
+{"t":4950,"type":"up","key":"down"},
+{"t":5000,"type":"down","key":"down"},
+{"t":5050,"type":"up","key":"down"},
+{"t":5100,"type":"down","key":"down"},
+{"t":5150,"type":"up","key":"down"},
+{"t":5300,"type":"down","key":"down"},
+{"t":5300,"type":"down","key":"return"},
+{"t":5310,"type":"up","key":"down"},
+{"t":5310,"type":"up","key":"return"}]}

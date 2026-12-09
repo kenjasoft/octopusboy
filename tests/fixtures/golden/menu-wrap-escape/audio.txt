@@ -1,0 +1,16 @@
+0 play city2.ogg 0.3984375
+4806 play menuselect.wav 0.3984375
+4914 play menuselect.wav 0.3984375
+5004 play menuselect.wav 0.3984375
+5112 play menuselect.wav 0.3984375
+5202 play menuselect.wav 0.3984375
+5310 play menuselect.wav 0.3984375
+5400 play menuselect.wav 0.3984375
+5508 play menuselect.wav 0.3984375
+5616 play menuselect.wav 0.3984375
+5706 play menuselect.wav 0.3984375
+5814 play menuselect.wav 0.3984375
+5904 play menuselect.wav 0.3984375
+5904 play menuselect.wav 0.3984375
+6210 mixer.stop
+6210 music.stop

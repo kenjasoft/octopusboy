@@ -56,6 +56,21 @@ export function goldenNames(): string[] {
   return readdirSync(GOLDEN_DIR).sort();
 }
 
+/** Every scenario name in SCENARIO_DIRS (tests/fixtures/replays first). */
+export function scenarioNames(): string[] {
+  const names = new Set<string>();
+  for (const d of SCENARIO_DIRS) {
+    let files: string[] = [];
+    try {
+      files = readdirSync(d);
+    } catch (e) {
+      if ((e as NodeJS.ErrnoException).code !== 'ENOENT') throw e;
+    }
+    for (const f of files) if (f.endsWith('.json')) names.add(f.slice(0, -5));
+  }
+  return [...names].sort();
+}
+
 export function parseScenario(text: string): Scenario {
   const s = JSON.parse(text) as Omit<Partial<Scenario>, 'seed'> & { seed?: number | string };
   const seed = typeof s.seed === 'string' ? BigInt(s.seed) : s.seed ?? 0;

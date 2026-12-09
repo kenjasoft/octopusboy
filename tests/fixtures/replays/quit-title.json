@@ -1,0 +1,1 @@
+{"description":"window close (QUIT) on the title after the menu appears: pygame.quit, main returns","seed":15,"save":null,"frames":null,"events":[{"t":5000,"type":"quit"}]}

@@ -1,0 +1,80 @@
+0 play city1.ogg 0.3984375
+4806 play menuselect.wav 0.3984375
+4914 play menustart.wav 0.3984375
+4914 mixer.stop
+4914 music.stop
+4914 play menustart.wav 0.3984375
+6914 play next.wav 0.3984375
+6914 music.load city2.ogg
+6914 music.set_volume 0.5
+6914 music.play -1
+7220 play jump.wav 0.3984375
+7400 play attack1.wav 0.3984375
+7598 play attack1.wav 0.3984375
+7814 play attack1.wav 0.3984375
+7850 play hit.wav 0.3984375
+8588 play enemypoof.wav 0.3984375
+8804 play attack1.wav 0.3984375
+8984 play jump.wav 0.3984375
+8984 play attack1.wav 0.3984375
+9236 play select.wav 0.3984375
+9362 play attack1.wav 0.3984375
+9794 play attack1.wav 0.3984375
+9884 play enemypoof.wav 0.3984375
+10046 play heart.wav 0.3984375
+10100 play enemypoof.wav 0.3984375
+10568 play squish.wav 0.3984375
+10568 play squish.wav 0.3984375
+10784 play enemypoof.wav 0.3984375
+10982 play jump.wav 0.3984375
+11396 play select.wav 0.3984375
+11432 play attack1.wav 0.3984375
+11684 play jump.wav 0.3984375
+12296 play select.wav 0.3984375
+12386 play enemypoof.wav 0.3984375
+12404 play heart.wav 0.3984375
+12548 play levelup.wav 0.3984375
+12548 play enemypoof.wav 0.3984375
+13142 play jump.wav 0.3984375
+13466 play attack2.wav 0.3984375
+13916 play select.wav 0.3984375
+14168 play jump.wav 0.3984375
+14582 play enemypoof.wav 0.3984375
+15230 play jump.wav 0.3984375
+15752 play jump.wav 0.3984375
+16202 play jump.wav 0.3984375
+16256 play select.wav 0.3984375
+16256 play attack2.wav 0.3984375
+16562 play jump.wav 0.3984375
+16850 play select.wav 0.3984375
+17264 play attack2.wav 0.3984375
+18128 play jump.wav 0.3984375
+19118 play jump.wav 0.3984375
+19316 play attack2.wav 0.3984375
+19586 play select.wav 0.3984375
+20504 play jump.wav 0.3984375
+21224 play select.wav 0.3984375
+21764 play attack2.wav 0.3984375
+22790 play attack2.wav 0.3984375
+23636 play jump.wav 0.3984375
+24626 play attack2.wav 0.3984375
+24770 play select.wav 0.3984375
+25490 play jump.wav 0.3984375
+25994 play attack2.wav 0.3984375
+26390 play select.wav 0.3984375
+27038 play attack2.wav 0.3984375
+28028 play jump.wav 0.3984375
+28784 play select.wav 0.3984375
+28982 play attack2.wav 0.3984375
+29252 play levelup.wav 0.3984375
+29360 play attack3.wav 0.3984375
+29486 play die.wav 0.3984375
+29486 music.stop
+33486 play next.wav 0.3984375
+33486 music.load city4.ogg
+33486 music.set_volume 0.5
+33486 music.play -1
+34846 mixer.stop
+34846 music.stop
+35360 mixer.stop
+35360 music.stop

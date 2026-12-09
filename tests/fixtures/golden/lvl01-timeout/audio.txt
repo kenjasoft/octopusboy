@@ -1,0 +1,20 @@
+0 play city1.ogg 0.3984375
+4806 play menuselect.wav 0.3984375
+4914 play menustart.wav 0.3984375
+4914 mixer.stop
+4914 music.stop
+4914 play menustart.wav 0.3984375
+14514 play next.wav 0.3984375
+14514 music.load city4.ogg
+14514 music.set_volume 0.5
+14514 music.play -1
+73896 music.stop
+73896 play die.wav 0.3984375
+77896 play next.wav 0.3984375
+77896 music.load city2.ogg
+77896 music.set_volume 0.5
+77896 music.play -1
+79706 mixer.stop
+79706 music.stop
+80220 mixer.stop
+80220 music.stop

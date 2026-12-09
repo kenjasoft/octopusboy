@@ -1,0 +1,10 @@
+{"description":"level 15 via continue: walk right past x 120 (the camera starts to scroll), stand still until the player is 60 px left of the camera (YOU DIED), respawn; Esc, Esc","seed":75,"save":"lGU=","frames":null,"events":[{"t":4800,"type":"down","key":"down"},
+{"t":4850,"type":"up","key":"down"},
+{"t":4900,"type":"down","key":"return"},
+{"t":4950,"type":"up","key":"return"},
+{"t":6932,"type":"down","key":"right"},
+{"t":13048,"type":"down","key":"escape"},
+{"t":13048,"type":"up","key":"right"},
+{"t":13048,"type":"up","key":"escape"},
+{"t":13548,"type":"down","key":"escape"},
+{"t":13598,"type":"up","key":"escape"}]}

@@ -1,0 +1,56 @@
+0 play city3.ogg 0.3984375
+4806 play menuselect.wav 0.3984375
+4914 play menustart.wav 0.3984375
+4914 mixer.stop
+4914 music.stop
+4914 play menustart.wav 0.3984375
+14514 play next.wav 0.3984375
+14514 music.load city4.ogg
+14514 music.set_volume 0.5
+14514 music.play -1
+14892 play select.wav 0.3984375
+15036 play attack1.wav 0.3984375
+15900 play jump.wav 0.3984375
+16638 play jump.wav 0.3984375
+17232 play jump.wav 0.3984375
+17916 play jump.wav 0.3984375
+18564 play select.wav 0.3984375
+18780 play jump.wav 0.3984375
+19392 play select.wav 0.3984375
+19752 play attack1.wav 0.3984375
+20256 play jump.wav 0.3984375
+20364 play select.wav 0.3984375
+20526 play squish.wav 0.3984375
+20814 play jump.wav 0.3984375
+20940 play squish.wav 0.3984375
+21138 play squish.wav 0.3984375
+21606 play jump.wav 0.3984375
+21606 play attack1.wav 0.3984375
+22524 play select.wav 0.3984375
+23028 play jump.wav 0.3984375
+23226 play select.wav 0.3984375
+23658 play squish.wav 0.3984375
+23856 play jump.wav 0.3984375
+23946 play squish.wav 0.3984375
+24342 play squish.wav 0.3984375
+24630 play attack1.wav 0.3984375
+24648 play jump.wav 0.3984375
+24828 play select.wav 0.3984375
+25674 play jump.wav 0.3984375
+25872 play select.wav 0.3984375
+25872 play attack1.wav 0.3984375
+26304 play jump.wav 0.3984375
+26304 play attack1.wav 0.3984375
+26952 play select.wav 0.3984375
+27204 play attack1.wav 0.3984375
+28428 play jump.wav 0.3984375
+28554 music.stop
+28554 play start.wav 0.3984375
+32554 play next.wav 0.3984375
+32554 music.load city3.ogg
+32554 music.set_volume 0.5
+32554 music.play -1
+33644 mixer.stop
+33644 music.stop
+34158 mixer.stop
+34158 music.stop

@@ -1,0 +1,7 @@
+{"description":"QUIT during the third intro cutscene: sys.exit","seed":16,"save":null,"frames":null,"events":[{"t":4800,"type":"down","key":"return"},
+{"t":4850,"type":"up","key":"return"},
+{"t":6000,"type":"down","key":"return"},
+{"t":6050,"type":"up","key":"return"},
+{"t":7000,"type":"down","key":"space"},
+{"t":7050,"type":"up","key":"space"},
+{"t":8000,"type":"quit"}]}
