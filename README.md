@@ -211,6 +211,7 @@ octopusboy/
 │       └── savestore.ts     The save in localStorage
 ├── public/content/       Images, sounds, music, level maps, and text/ (baked text)
 ├── readme-assets/        Screenshots for this README
+├── LICENSE               The MIT license (code only; see License below)
 ├── vite.config.ts
 └── tsconfig.json
 ```
@@ -329,9 +330,24 @@ These may be useful if you use this project as a reference for your own browser 
 
 ## Credits
 
-The game, its art, its music, and its sounds are by kenjasoft (© 2015, all rights
-reserved). The graphics were drawn in Paint.NET. The sounds were made in Bfxr and
-Audacity.
+The game, its art, its music, and its sounds are by kenjasoft. The graphics were drawn
+in Paint.NET. The sounds were made in Bfxr and Audacity.
 
-The game text uses the font "Press Start" by codeman38. The text is baked into
-images; the font file is not shipped.
+The game text uses the font "Press Start K" by codeman38
+([zone38.net](http://www.zone38.net/font/)). The text is baked into images; the font
+file is not shipped.
+
+---
+
+## License
+
+The code is under the MIT license. This covers `src/`, `index.html`, the config
+files, and this README. See [LICENSE](LICENSE).
+
+The art, music, sounds, and level maps in `public/content/` and the screenshots in
+`readme-assets/` are © 2015 kenjasoft, all rights reserved.
+
+The baked text images in `public/content/text/` are rendered with the "Press Start K"
+font. That font has its own license from codeman38
+([license.txt](http://www.zone38.net/font/license.txt)), which allows its use in free
+and commercial projects.
