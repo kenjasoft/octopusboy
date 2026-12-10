@@ -11,10 +11,9 @@ HTML5 canvas.
 
 I first released OctopusBoy (under the name "quisseh") in 2015 as a Windows game,
 written in Python 2.7 with the pygame library. This project is a rewrite of that
-game for the browser, in Vite, TypeScript, and an HTML5 canvas. The game code keeps
-the shape of the Python modules, and runs on a small TypeScript model of the pygame
-API (`src/engine/`). This version also has balance changes, bug fixes, and
-quality-of-life changes.
+game for the browser. The game code keeps the shape of the Python modules, and runs
+on a small TypeScript model of the pygame API (`src/engine/`). This version also has
+balance changes, bug fixes, and quality-of-life changes.
 
 ---
 
