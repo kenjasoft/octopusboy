@@ -9,6 +9,13 @@ An action platform game about a boy octopus on a quest to save his baby brother.
 It runs in the browser, written in TypeScript with [Vite](https://vite.dev/) and an
 HTML5 canvas.
 
+I first released OctopusBoy (under the name "quisseh") in 2015 as a Windows game,
+written in Python 2.7 with the pygame library. This project is a rewrite of that
+game for the browser, in Vite, TypeScript, and an HTML5 canvas. The game code keeps
+the shape of the Python modules, and runs on a small TypeScript model of the pygame
+API (`src/engine/`). This version also has balance changes, bug fixes, and
+quality-of-life changes.
+
 ---
 
 ## Controls
@@ -151,16 +158,6 @@ npm run typecheck   # type check only (tsc --noEmit)
 ```
 
 The build uses relative paths. You can copy `dist/` to any static host, in any folder.
-
----
-
-## About This Version
-
-I released OctopusBoy in 2015 as a Windows game, written in Python 2.7 with the
-pygame library. This project is a rewrite of that game for the browser, in Vite,
-TypeScript, and an HTML5 canvas. The game code keeps the shape of the Python modules,
-and runs on a small TypeScript model of the pygame API (`src/engine/`). This version
-also has balance changes, bug fixes, and quality-of-life changes.
 
 ---
 
