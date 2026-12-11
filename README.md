@@ -164,7 +164,7 @@ The build uses relative paths. You can copy `dist/` to any static host, in any f
 
 ```
 octopusboy/
-├── index.html            The page: a 640x480 canvas and the "click to play" hint
+├── index.html            The page: the canvas and the "click to play" hint
 ├── src/
 │   ├── main.ts           Asset preload, click gate, animation loop, keyboard, auto-pause, quit
 │   ├── engine/           A model of the pygame API (no DOM access)
@@ -204,6 +204,7 @@ octopusboy/
 │       ├── input.ts         KeyboardEvent.code to SDL key numbers
 │       ├── timeline.ts      Real time to virtual time
 │       ├── presenter.ts     Puts each frame on the canvas
+│       ├── layout.ts        Scales the canvas to fit the window
 │       └── savestore.ts     The save in localStorage
 ├── public/content/       Images, sounds, music, level maps, and text/ (baked text)
 ├── readme-assets/        Screenshots for this README
@@ -268,8 +269,12 @@ These may be useful if you use this project as a reference for your own browser 
 - `display.flip()` copies the framebuffer. The browser puts the last flipped frame on
   the canvas with one `putImageData` call per animation frame. No game content is
   drawn with the Canvas 2D API.
-- The canvas is exactly 640x480 CSS pixels, centered, with
-  `image-rendering: pixelated`.
+- The canvas is 640x480. A CSS transform centers it and scales it to fill the
+  window, with `image-rendering: pixelated` (`src/web/layout.ts`). Each game pixel
+  becomes a whole number of device pixels, so all pixels have the same size at any
+  display scaling (100%, 125%, 150%, Retina). A window smaller than 640x480 device
+  pixels gets a smaller, non-integer scale. The page updates the scale when the
+  window size or the display scaling changes.
 - The art files are at half size. `content.load_image` scales each image by 2. All
   images are scaled once at page load, before the "click to play" gate, so no level
   start has to wait for them.

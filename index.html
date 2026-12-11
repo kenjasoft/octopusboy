@@ -8,13 +8,12 @@
     <style>
       html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
       #screen {
-        position: absolute; left: 50%; top: 50%;
-        width: 640px; height: 480px; margin: -240px 0 0 -320px;
+        position: absolute; left: 0; top: 0; width: 640px; height: 480px; transform-origin: 0 0;
         display: block; image-rendering: pixelated; cursor: none;
       }
       #hint {
-        position: absolute; left: 0; right: 0; top: calc(50% + 252px);
-        text-align: center; color: #808080; font: 14px/1 sans-serif; user-select: none;
+        position: absolute; left: 0; width: 640px; top: 240px; transform: translateY(-50%);
+        text-align: center; color: #808080; font: 14px/1 sans-serif; user-select: none; pointer-events: none;
       }
     </style>
   </head>

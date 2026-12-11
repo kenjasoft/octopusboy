@@ -9,13 +9,15 @@ import { Runtime, warmImageCache } from './game/runtime.ts';
 import { BrowserAssets, OGG_FILES, PNG_FILES, WAV_FILES } from './web/assets.ts';
 import { WebAudioMixer } from './web/audio.ts';
 import { GAME_CODES, K_UNKNOWN, sdlKey } from './web/input.ts';
+import { fitScreen, watchLayout } from './web/layout.ts';
 import { Presenter } from './web/presenter.ts';
 import { LocalSaveStore } from './web/savestore.ts';
 import { Timeline } from './web/timeline.ts';
 
 type Phase = 'loading' | 'idle' | 'starting' | 'running';
 
-const presenter = new Presenter(document.getElementById('screen') as HTMLCanvasElement);
+const canvas = document.getElementById('screen') as HTMLCanvasElement;
+const presenter = new Presenter(canvas);
 const hint = document.getElementById('hint') as HTMLElement;
 const timeline = new Timeline();
 /** content/sav.sav: survives relaunches (and page reloads). */
@@ -151,6 +153,9 @@ document.addEventListener('visibilitychange', () => {
     if (phase === 'running') void audioCtx?.resume().catch(() => {});
   }
 });
+
+// change: the canvas fills the window with whole-number pixel scaling (was a fixed 640x480 CSS pixels).
+watchLayout(() => fitScreen(canvas, hint));
 
 presenter.put(null);
 requestAnimationFrame(frame);
